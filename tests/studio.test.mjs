@@ -48,7 +48,7 @@ test('Image references are local and every file exists', () => {
 test('CMS definitions match content and nested list fields', () => {
   const config = parse(read('.pages.yml'));
   assert.equal(config.media.output, '/bilder');
-  assert.equal(config.content.length, 4);
+  assert.equal(config.content.length, 5);
   function check(fields, object) {
     const keys = fields.map(f => f.name);
     for (const key of Object.keys(object)) assert.ok(keys.includes(key), key);
@@ -64,4 +64,17 @@ test('CMS definitions match content and nested list fields', () => {
     }
   }
   for (const entry of config.content) check(entry.fields, JSON.parse(read(entry.path)));
+});
+
+import { legalIssues } from '../src/lib/legal.ts';
+
+test('Release checks catch unfinished legal fields, even in optional text', () => {
+  const valid = file => Object.fromEntries(Object.keys(JSON.parse(read(file))).map(key => [key, 'Text']));
+  const provider = {...valid('src/content/rechtliches.json'), email: 'info@studio.de', phone: '+49 1234 56789'};
+  const privacy = valid('src/content/datenschutz.json');
+  assert.deepEqual(legalIssues({...provider, vat: ''}, privacy), []);
+  assert.deepEqual(legalIssues({...provider, vat: '[optional]'}, privacy), ['Impressum/vat']);
+  assert.deepEqual(legalIssues(provider, {...privacy, hosting: 'Text [prüfen].'}), ['Datenschutz/hosting']);
+  assert.ok(legalIssues({...provider, email: ''}, privacy).length);
+  assert.ok(legalIssues(provider, {...privacy, cookies: undefined}).length);
 });

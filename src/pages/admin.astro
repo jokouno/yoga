@@ -1,0 +1,33 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { issues, booking } from '../lib/data';
+---
+<InfoPage title="Website bearbeiten" admin>
+  <p slot="intro">Melde dich bei Pages CMS mit der E-Mail-Adresse an, an die deine Einladung ging. Öffne das Projekt <strong>jokouno/yoga</strong>.</p>
+  <a class="pill primary" slot="intro" href="https://app.pagescms.org/" rel="noreferrer">Bei Pages CMS anmelden <span aria-hidden="true">↗</span></a>
+  <section>
+    <h2>Was möchtest du ändern?</h2>
+    <dl>
+      <dt>Studio und Startseite</dt>
+      <dd>Ändere die Begrüßung, dein Porträt, die Studiobilder und den Kursort. Für eine kurze Ankündigung nutze „Aktueller Hinweis“. Leere das Feld, sobald der Hinweis nicht mehr gilt.</dd>
+      <dt>Kursangebot und häufige Fragen</dt>
+      <dd>Öffne einen Eintrag, bearbeite ihn oder ergänze einen neuen. Die Reihenfolge in der Liste bestimmt die Reihenfolge auf der Website.</dd>
+      {booking && <><dt>Termine, Tickets und freie Plätze</dt>
+        <dd>Diese Angaben pflegst du direkt bei Bookwhen. Im <a href="/#kursplan">öffentlichen Kursplan</a> kannst du das Ergebnis prüfen.</dd></>}
+      <dt>Impressum und Datenschutz</dt>
+      <dd>Die Anbieterangaben aus dem <a href="/impressum/">Impressum</a> erscheinen auch in der <a href="/datenschutz/">Datenschutzerklärung</a>. Ersetze die markierten Angaben. Leere optionale Felder nur, wenn sie nicht zutreffen.</dd>
+    </dl>
+    {issues.length > 0 && <p class="notice">Noch zu prüfen sind {issues.length} Felder in den Rechtstexten.</p>}
+  </section>
+  <section>
+    <h2>Speichern und nachsehen</h2>
+    <p>Speichern auf „main“ startet die Veröffentlichung. Prüfe danach die <a href="/">Startseite</a>. Wenn eine Änderung fehlt, warte kurz und lade die Seite neu.</p>
+    <p><strong>Alle gespeicherten Inhalte sind öffentlich.</strong> Auch ältere Versionen bleiben in GitHub erhalten. Verwende nur freigegebene Fotos ohne Standortdaten. Teilnehmerlisten, Zugangsdaten und private Nachrichten gehören nicht ins CMS.</p>
+  </section>
+</InfoPage>
+<style>
+  .pill { margin-top: 1.6rem; }
+  dt { font-weight: 650; margin-top: 1.3rem; }
+  dd { margin-top: .2rem; }
+  .notice { margin-top: 1.25rem; }
+</style>

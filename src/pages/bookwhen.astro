@@ -3,6 +3,7 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/lora';
 import '../styles/site.css';
 import { booking, studio } from '../lib/data';
+import FooterLinks from '../components/FooterLinks.astro';
 import Schedule from '../components/Schedule.astro';
 import Logo from '../components/Logo.astro';
 ---
@@ -28,6 +29,7 @@ import Logo from '../components/Logo.astro';
       </div>
       <Schedule />
     </main>
+    <footer><div class="shell"><FooterLinks /></div></footer>
   </body>
 </html>
 <style>

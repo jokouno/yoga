@@ -8,8 +8,8 @@ import Courses from '../components/Courses.astro';
 import Schedule from '../components/Schedule.astro';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
-import Close from '../components/Close.astro';
-import { studio, questions, legal, demo, booking } from '../lib/data';
+import FooterLinks from '../components/FooterLinks.astro';
+import { studio, questions, demo, booking } from '../lib/data';
 ---
 <!doctype html>
 <html lang="de">
@@ -62,22 +62,9 @@ import { studio, questions, legal, demo, booking } from '../lib/data';
           <a href="#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
         </div>
         {demo && <p class="demo-info">Studiovorschau mit Beispielinhalten und KI-generierten Bildern. {booking ? 'Für Buchungen gelten die Angaben im Bookwhen-Kalender.' : 'Testbetrieb ohne echte Buchung.'}</p>}
-        <div class="bottom flex gap-x-6 gap-y-3 flex-wrap items-center">
-          <span class="mr-auto">© {new Date().getFullYear()} {studio.name}</span>
-          <button data-open="impressum">Impressum</button>
-          <button data-open="datenschutz">Datenschutz</button>
-        </div>
+        <FooterLinks />
       </div>
     </footer>
-    {[['impressum', 'Impressum', legal.imprint], ['datenschutz', 'Datenschutz', legal.privacy]].map(([key,title,copy]) =>
-      <dialog id={key} aria-labelledby={key+'-title'}>
-        <Close/>
-        <div class="dialog-body">
-          <h2 id={key+'-title'}>{title}</h2>
-          <p class="whitespace-pre-line">{copy}</p>
-        </div>
-      </dialog>
-    )}
     <script>
       document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button => {
         button.addEventListener('click', () => {

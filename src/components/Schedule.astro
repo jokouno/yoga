@@ -11,7 +11,8 @@ import Demo from './Demo.astro';
           ? 'Hier findest du alle veröffentlichten Termine mit aktuellen Preisen und freien Plätzen. Buchungen über Bookwhen sind echt und können kostenpflichtig sein.'
           : studio.bookingInfo}</p>
         <div class="provider">
-          <div class="flex">
+          <div class="flex flex-wrap gap-3 justify-between">
+            <a class="under" href="/datenschutz/#kursplan">Datenschutz bei Bookwhen</a>
             <a class="under" href={booking.schedule} target="_blank" rel="noopener noreferrer">Direkt bei Bookwhen öffnen</a>
           </div>
           <iframe

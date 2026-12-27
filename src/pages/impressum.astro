@@ -1,0 +1,29 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import Provider from '../components/Provider.astro';
+import LegalText from '../components/LegalText.astro';
+import {legal} from '../lib/data';
+const sections = [
+  ['Registereintrag', legal.register],
+  ['Umsatzsteuer-Identifikationsnummer', legal.vat],
+  ['Wirtschafts-Identifikationsnummer', legal.businessId],
+  ['Aufsicht und Berufsrecht', legal.professional],
+  ['Berufshaftpflichtversicherung', legal.insurance],
+  ['Redaktionelle Verantwortung', legal.editor],
+  ['Verbraucherstreitbeilegung', legal.dispute],
+  ['Weitere Angaben', legal.extra]
+];
+---
+<InfoPage title="Impressum">
+  <section>
+    <h2>Anbieter und Kontakt</h2>
+    <p>Angaben nach § 5 DDG und § 18 Abs. 1 MStV</p>
+    <Provider />
+  </section>
+  {sections.map(([title,text]) => text?.trim() && (
+    <section>
+      <h2>{title}</h2>
+      <p><LegalText text={text}/></p>
+    </section>
+  ))}
+</InfoPage>

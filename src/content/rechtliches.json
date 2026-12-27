@@ -1,4 +1,17 @@
 {
-  "imprint": "Studiovorschau mit Beispielinhalten. Das Porträt und die Kursbeschreibungen sind Platzhalter. Die Bilder wurden mit KI erstellt. Buchungen im eingebetteten Bookwhen-Kalender können verbindlich und kostenpflichtig sein. Maßgeblich sind die Angaben des Veranstalters bei Bookwhen.",
-  "privacy": "Die Website wird über Cloudflare ausgeliefert. Dabei verarbeitet der Hostingdienst technische Verbindungsdaten. Beim Aufruf der Startseite oder der Kursplanseite verbindet sich dein Browser automatisch mit Bookwhen, um die Termine anzuzeigen. Dabei werden unter anderem deine IP-Adresse und Browserinformationen übertragen. Bookwhen kann Cookies verwenden. Angaben zu deiner Buchung gibst du direkt bei Bookwhen ein. Weitere Informationen findest du unter https://bookwhen.com/privacy."
+  "operator": "[Vollständiger Vor- und Nachname oder eingetragene Firma mit Rechtsform]",
+  "street": "[Straße und Hausnummer]",
+  "city": "[Postleitzahl und Sitz der Anbieterin]",
+  "country": "Deutschland",
+  "email": "[Geschäftliche E-Mail-Adresse]",
+  "phone": "[Geschäftliche Telefonnummer]",
+  "representation": "[Falls erforderlich, Name und Anschrift der vertretungsberechtigten Person]",
+  "register": "[Bei Eintragung Register, Registergericht und Registernummer]",
+  "vat": "[Umsatzsteuer-Identifikationsnummer, falls erteilt]",
+  "businessId": "[Wirtschafts-Identifikationsnummer, falls erteilt]",
+  "professional": "[Bei erlaubnispflichtiger oder reglementierter Tätigkeit zuständige Aufsicht, Kammer, Berufsbezeichnung, Verleihungsstaat und zugängliche Berufsregeln]",
+  "insurance": "[Bei bestehender Berufshaftpflicht Name und Anschrift der Versicherung sowie räumlicher Geltungsbereich]",
+  "editor": "[Nur bei journalistisch-redaktionellen Inhalten Name und Anschrift der verantwortlichen Person nach § 18 Abs. 2 MStV]",
+  "dispute": "[Soweit § 36 VSBG anwendbar ist, Bereitschaft oder Verpflichtung zur Teilnahme erklären. Bei Verpflichtung auch zuständige Schlichtungsstelle mit Anschrift und Website nennen und Teilnahme erklären.]",
+  "extra": ""
 }

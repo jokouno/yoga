@@ -1,11 +1,19 @@
 media:
   input: public/bilder
   output: /bilder
+  extensions: [jpg, jpeg, webp, avif, png]
+  rename: safe
+  maxsize: 5MB
+
+settings:
+  content:
+    merge: true
 
 content:
   - name: studio
     label: Studio und Startseite
     type: file
+    operations: false
     path: src/content/studio.json
     fields:
       - {name: name, label: Studioname, type: string, required: true}
@@ -19,26 +27,30 @@ content:
       - {name: portrait, label: Porträt, type: image, required: true}
       - {name: about, label: Über mich, type: text, required: true}
       - {name: space, label: Hinweise zum Studio, type: text, required: true}
-      - {name: address, label: Anschrift, type: string, required: true}
+      - {name: address, label: Kursort, type: string, required: true}
       - {name: email, label: Öffentliche E-Mail-Adresse, type: string, description: Zum Ausblenden leer lassen.}
       - {name: news, label: Aktueller Hinweis über den Kursen, type: text, description: Zum Ausblenden leer lassen.}
-      - {name: bookingInfo, label: Hinweis zur Zahlung, type: text, required: true}
+      - {name: bookingInfo, label: Hinweis zur Zahlung nach der Freigabe, type: text, required: true}
 
   - name: kurse
     label: Kursangebot
     type: file
+    operations: false
     path: src/content/kurse.json
     fields:
       - name: courses
         label: Kurse
         type: object
-        list: true
+        list:
+          min: 1
+          collapsible: {collapsed: true, summary: "{title}"}
         required: true
         fields:
           - {name: title, label: Kursname, type: string, required: true}
           - name: id
             label: Eindeutiges Kürzel
             type: string
+            pattern: '^[a-z0-9-]+$'
             description: Nur Kleinbuchstaben a bis z, Ziffern und Bindestriche verwenden.
             required: true
           - name: category
@@ -52,28 +64,74 @@ content:
           - {name: summary, label: Kurze Beschreibung, type: text, required: true}
           - {name: details, label: Ausführliche Beschreibung, type: text, required: true}
           - {name: duration, label: Dauer in Minuten, type: number, required: true, options: {min: 1}}
-          - {name: meetings, label: Anzahl der Termine, type: number, required: true, options: {min: 1}}
-          - {name: price, label: Kursgebühr in Euro, type: number, required: true, options: {min: 1}}
-          - {name: deposit, label: Anzahlung in Euro, type: number, required: true, options: {min: 1}}
+          - {name: meetings, label: Testkalender – Anzahl der Termine, type: number, required: true, options: {min: 1}}
+          - {name: price, label: Testkalender – Kursgebühr in Euro, type: number, required: true, options: {min: 1}}
+          - {name: deposit, label: Testkalender – Anzahlung in Euro, type: number, required: true, options: {min: 1}}
 
   - name: faq
     label: Häufige Fragen
     type: file
+    operations: false
     path: src/content/fragen.json
     fields:
       - name: questions
         label: Fragen und Antworten
         type: object
-        list: true
+        list:
+          min: 1
+          collapsible: {collapsed: true, summary: "{question}"}
         required: true
         fields:
           - {name: question, label: Frage, type: string, required: true}
           - {name: answer, label: Antwort, type: text, required: true}
 
   - name: legal
-    label: Impressum und Datenschutz
+    label: Impressum und Anbieterangaben
     type: file
+    operations: false
     path: src/content/rechtliches.json
     fields:
-      - {name: imprint, label: Impressum, type: text, required: true}
-      - {name: privacy, label: Datenschutz, type: text, required: true}
+      - name: operator
+        label: Vollständiger Name oder Firma mit Rechtsform
+        description: Diese Angaben erscheinen auch im Datenschutz. Eckige Klammern ersetzen. Nicht zutreffende optionale Felder nach Prüfung leeren.
+        type: string
+        required: true
+      - {name: street, label: Straße und Hausnummer der Geschäftsanschrift, type: string, required: true}
+      - {name: city, label: Postleitzahl und Ort, type: string, required: true}
+      - {name: country, label: Land, type: string, required: true}
+      - {name: email, label: Geschäftliche E-Mail-Adresse, type: string, required: true}
+      - {name: phone, label: Geschäftliche Telefonnummer, type: string, required: true}
+      - {name: representation, label: Vertretungsberechtigte Person mit Anschrift, type: text}
+      - {name: register, label: Register mit Gericht und Nummer, type: text}
+      - {name: vat, label: Umsatzsteuer-ID, type: string, description: Nur die USt-IdNr. eintragen. Keine persönliche Steuer-ID oder Steuernummer.}
+      - {name: businessId, label: Wirtschafts-ID, type: string, description: Nur die W-IdNr. eintragen.}
+      - {name: professional, label: Aufsichtsbehörde und Berufsrecht, type: text}
+      - {name: insurance, label: Berufshaftpflicht und Geltungsbereich, type: text}
+      - {name: editor, label: Redaktionell verantwortlich, type: text}
+      - {name: dispute, label: Verbraucherstreitbeilegung, type: text}
+      - {name: extra, label: Weitere Pflichtangaben, type: text}
+
+  - name: privacy
+    label: Datenschutz
+    type: file
+    operations: false
+    path: src/content/datenschutz.json
+    fields:
+      - name: updated
+        label: Stand der Erklärung
+        description: Vor der Freigabe alle Prüfhinweise in eckigen Klammern bearbeiten und aktuelle Angaben bestätigen lassen.
+        type: string
+        required: true
+      - {name: officer, label: Kontakt Datenschutzbeauftragte, type: text, description: Ohne Bestellung nach Prüfung leeren.}
+      - {name: hosting, label: Cloudflare und Protokolle, type: text, required: true}
+      - {name: calendar, label: Automatischer Kursplan, type: text, required: true}
+      - {name: cookies, label: Cookies und Einwilligung, type: text, required: true}
+      - {name: booking, label: Buchung und Kursverwaltung, type: text, required: true}
+      - {name: payment, label: Zahlungen und Überweisungen, type: text, required: true}
+      - {name: contact, label: Kontakt und E-Mail, type: text, required: true}
+      - {name: transfers, label: Datenübermittlung ins Ausland, type: text, required: true}
+      - {name: retention, label: Löschung und Aufbewahrung, type: text, required: true}
+      - {name: rights, label: Datenschutzrechte und Widerruf, type: text, required: true}
+      - {name: objection, label: Widerspruch, type: text, required: true}
+      - {name: complaint, label: Beschwerde und Aufsichtsbehörde, type: text, required: true}
+      - {name: extra, label: Ergänzungen, type: text}

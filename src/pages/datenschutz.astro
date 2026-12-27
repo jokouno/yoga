@@ -1,0 +1,42 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import Provider from '../components/Provider.astro';
+import LegalText from '../components/LegalText.astro';
+import {privacy as p} from '../lib/data';
+const sections = [
+  ['hosting', 'Bereitstellung und Sicherheit der Website', p.hosting, 'Cloudflare im Datenschutzüberblick', 'https://www.cloudflare.com/privacypolicy/'],
+  ['kursplan', 'Automatisch geladener Kursplan', p.calendar, 'Datenschutz bei Bookwhen', 'https://bookwhen.com/privacy'],
+  ['cookies', 'Cookies und Gerätespeicher', p.cookies, 'Cookie-Hinweise von Bookwhen', 'https://support.bookwhen.com/en/articles/9740057-faq-cookies'],
+  ['buchung', 'Buchung und Kursteilnahme', p.booking, 'Auftragsverarbeitung bei Bookwhen', 'https://bookwhen.com/data-processing-agreement'],
+  ['zahlung', 'Anzahlungen und Zahlungen', p.payment],
+  ['kontakt', 'Kontaktaufnahme', p.contact],
+  ['ausland', 'Datenübermittlungen außerhalb des EWR', p.transfers, 'Übermittlungsgarantien bei Cloudflare', 'https://www.cloudflare.com/cloudflare-customer-dpa/'],
+  ['fristen', 'Speicherung und Löschung', p.retention],
+  ['weitere', 'Weitere Informationen', p.extra],
+  ['rechte', 'Deine Rechte und Widerruf', p.rights],
+  ['widerspruch', 'Dein Widerspruchsrecht nach Art. 21 DSGVO', p.objection],
+  ['beschwerde', 'Beschwerde bei einer Aufsichtsbehörde', p.complaint, 'Kontakt zur Datenschutzaufsicht Niedersachsen', 'https://www.lfd.niedersachsen.de/wir_ueber_uns/so_erreichen_sie_uns/so-erreichen-sie-uns-56182.html']
+].filter(([, , text]) => text?.trim());
+---
+<InfoPage title="Datenschutzerklärung">
+  <p slot="intro">Stand <LegalText text={p.updated}/></p>
+  <section>
+    <h2>Wer für deine Daten verantwortlich ist</h2>
+    <Provider />
+    {p.officer && <p>Datenschutzbeauftragte Person<br/><LegalText text={p.officer}/></p>}
+  </section>
+  <nav aria-label="Inhalt der Datenschutzerklärung">
+    {sections.map(([id,title]) => <a href={'#'+id}>{title}</a>)}
+  </nav>
+  {sections.map(([id,title,text,label,url]) => (
+    <section id={id}>
+      <h2>{title}</h2>
+      <p><LegalText text={text}/></p>
+      {url && <p><a href={url} rel="noreferrer">{label}</a></p>}
+    </section>
+  ))}
+</InfoPage>
+<style>
+  nav { display: grid; gap: .6rem; padding: 1.5rem; border: 1px solid var(--rule); border-radius: 1rem; margin-block: 2rem; }
+  #widerspruch { padding: 1.5rem; background: var(--soft); border-radius: 1rem; border: 1px solid var(--rule); }
+</style>

@@ -40,7 +40,7 @@ h3 { font-size: clamp(1.7rem, 2.25vw, 2.45rem); }
   color: white; background: var(--clay); border-color: var(--clay);
 }
 .primary:hover { background: #763621; }
-.under, .bottom button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.under, .bottom a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .text-action { color: var(--clay); min-height: 2.65rem; }
 .text-action:hover { color: #62311e; text-decoration: underline; text-underline-offset: .27em; }
 

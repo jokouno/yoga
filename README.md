@@ -26,15 +26,28 @@ Die angezeigte Adresse öffnen, normalerweise [localhost:4321](http://localhost:
 
 ## Inhalte für das Studio
 
-Die Datei [`.pages.yml`](.pages.yml) definiert die Bearbeitungsmaske für [Pages CMS](https://app.pagescms.org/). Die Website funktioniert auch ohne CMS. Alle Texte stehen in den JSON-Dateien unter [src/content](src/content).
+Unter [Website bearbeiten](https://yoga.johanneskoller.de/admin/) gibt es einen Einstieg für die Redaktion. Der öffentliche Einstieg hat keine Schreibrechte. Nur angemeldete und berechtigte Nutzer können bei Pages CMS speichern. Die Datei [`.pages.yml`](.pages.yml) definiert die Bearbeitungsmaske für [Pages CMS](https://app.pagescms.org/). Die Website funktioniert auch ohne CMS. Alle Texte stehen in den JSON-Dateien unter [src/content](src/content).
 
 1. Mit GitHub bei Pages CMS anmelden, die GitHub-App für das gewünschte Repository freigeben und `jokouno/yoga` auf `main` öffnen.
 2. Unter **Studio und Startseite** die Texte, Kontaktdaten und Bilder austauschen. Für das Titelbild ein breites Querformat mit dem Hauptmotiv rechts verwenden. Im Feld **Aktueller Hinweis** kann z. B. eine Sommerpause angekündigt werden. Ein leeres Feld blendet den Hinweis aus.
 3. Unter **Kursangebot** die Beschreibungen, Stile und Dauer pflegen. Die Felder für Gesamtpreis, Anzahlung und Anzahl der Termine gelten nur für die lokale Simulation. Alle buchbaren Termine, Platzlimits und Ticketpreise werden bei Bookwhen verwaltet.
-4. **Häufige Fragen** und **Impressum und Datenschutz** bearbeiten. Die Texte der Vorschau sind keine fertigen Rechtstexte für ein echtes Studio.
+4. **Häufige Fragen**, **Impressum und Anbieterangaben** und **Datenschutz** bearbeiten. Die Anbieterangaben werden auf beiden Rechtsseiten verwendet. Die Anschrift des Studios im Abschnitt „Studio und Startseite“ darf vom Geschäftssitz abweichen.
 5. Probeänderung speichern und in GitHub kontrollieren. Für die spätere Pflege kann die Inhaberin als [Mitarbeiterin eingeladen werden](https://pagescms.org/docs/guides/collaborators/). Nur Personen mit passendem Zugriff einladen. Bei angebundenem Cloudflare-Projekt stößt ein Commit auf `main` eine neue Veröffentlichung an.
 
 **In dieses Repository gehören nur Inhalte, die öffentlich sichtbar sein dürfen.** Keine Zugangsdaten, Zahlungsinformationen, Teilnehmerlisten oder privaten Kontaktdaten hochladen. Auch ältere Dateistände bleiben in der Git-Historie.
+
+Unter **Collaborators → Invite collaborator** nur die von Elo bestätigte E-Mail-Adresse einladen. Sie kann sich anschließend mit dieser Adresse anmelden. Der Zugriff umfasst die freigegebenen Inhalte einschließlich der Rechtstexte und Medien. Bilder als JPG, PNG, WebP oder AVIF mit maximal 5 MB hochladen. Freigabe und Metadaten vor dem Upload prüfen.
+
+## Rechtstexte fertigstellen
+
+Die [Anbieterangaben](https://yoga.johanneskoller.de/impressum/) und der [Datenschutz](https://yoga.johanneskoller.de/datenschutz/) sind öffentlich erreichbare Entwürfe. Die Vorschau enthält eine echte Buchungsmöglichkeit. Das Attribut `noindex` schützt weder vor Zugriff noch vor rechtlichen Pflichten.
+
+1. Vollständigen Anbieter, ladungsfähige Anschrift, Geschäftskontakt und die Rolle der Verantwortlichen klären. Bei abweichendem Verantwortlichen die gemeinsame Darstellung vor Freigabe anpassen. Im Impressum die optionalen Angaben einzeln prüfen. Nur unzutreffende Felder leeren. Keine persönliche Steuer-ID oder Steuernummer veröffentlichen.
+2. Verträge und Auftragsverarbeitung für technische Betreuung, Hosting und Bookwhen, tatsächliche Empfänger, Übermittlungen, Maildienst, Zahlungsarten sowie Löschfristen prüfen. Die Rechtstexte auch bei Bookwhen vor der Datenerhebung erreichbar machen. Keine Gesundheitsdaten ohne gesonderte Prüfung abfragen.
+3. Der Kalender übermittelt ab dem ersten Besuch Verbindungsdaten. Erforderlichkeit, Interessenabwägung, Cookies und Speicherzugriffe auch ohne Buchungsabsicht prüfen. Falls eine Einwilligung nötig ist, muss der Zugriff bis zur Zustimmung technisch unterbleiben. Ein Hinweis allein genügt dafür nicht. In einer separaten Testumgebung kann man das externe Fenster mit `BOOKWHEN_TEST_MODE=1` abschalten.
+4. Texte, Buchungsablauf, Preisangaben und Stornoregeln vor dem regulären Betrieb fachlich prüfen lassen. Stand der Erklärung ändern. Bei explizit gesetzter `BOOKWHEN_URL` bricht der Build bei offenen Platzhaltern oder fehlenden Pflichtangaben ab. Diese Kontrolle prüft weder Richtigkeit noch Vollständigkeit. In der Vorschau werden gespeicherte Änderungen weiterhin öffentlich angezeigt.
+
+Grundlagen zur Prüfung sind insbesondere [§ 5 DDG](https://www.gesetze-im-internet.de/ddg/__5.html), [§ 36 VSBG](https://www.gesetze-im-internet.de/vsbg/__36.html), [Art. 13 und 21 DSGVO](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu), [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html), die [Cookie-Angaben von Bookwhen](https://bookwhen.com/privacy) und die [Cloudflare-Vereinbarung](https://www.cloudflare.com/cloudflare-customer-dpa/).
 
 ## Eingebetteter Kalender
 

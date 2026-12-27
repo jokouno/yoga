@@ -1,0 +1,17 @@
+---
+import {legal, studio} from '../lib/data';
+import LegalText from './LegalText.astro';
+---
+<p><strong>{studio.name}</strong><br/>
+  <LegalText text={legal.operator}/><br/>
+  <LegalText text={legal.street}/><br/>
+  <LegalText text={legal.city}/><br/>
+  <LegalText text={legal.country}/>
+</p>
+{legal.representation && <p>Vertreten durch <LegalText text={legal.representation}/></p>}
+<p>
+  E-Mail {legal.email.includes('@') && !legal.email.includes('[')
+    ? <a href={'mailto:' + legal.email}>{legal.email}</a> : <LegalText text={legal.email}/>}<br/>
+  Telefon {legal.phone.includes('[') ? <LegalText text={legal.phone}/> :
+    <a href={'tel:' + legal.phone.replace(/[^+0-9]/g, '')}>{legal.phone}</a>}
+</p>
