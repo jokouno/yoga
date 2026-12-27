@@ -1,7 +1,7 @@
 ---
 import {studio} from '../lib/data';
 ---
-<a href="#start" class="brand inline-flex items-center gap-2.5">
+<a href={Astro.url.pathname === "/" ? "#start" : "/"} class="brand inline-flex items-center gap-2.5">
   <svg aria-hidden="true" width="50" height="44" viewBox="0 0 56 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
     <path d="M28 42C16 31 19 14 28 4c9 10 12 27 0 38Z"/>
     <path d="M28 42C16 40 8 28 9 12c12 5 17 17 19 30Zm0 0c12-2 20-14 19-30-12 5-17 17-19 30Z"/>

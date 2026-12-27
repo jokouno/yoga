@@ -1,14 +1,22 @@
 ---
-import { booking, studio } from '../lib/data';
+import { booking as liveBooking, studio } from '../lib/data';
 import Demo from './Demo.astro';
+import { bookwhenLinks } from '../lib/booking';
+
+interface Props { previewUrl?: string }
+const { previewUrl } = Astro.props;
+const booking = liveBooking ?? bookwhenLinks(previewUrl);
+const testing = !liveBooking && !!booking;
 ---
 <section class="band" id="kursplan" aria-labelledby="plan-title">
   <div class="shell section">
     <h2 id="plan-title">Kursplan</h2>
-    <p class="lead">{studio.bookingInfo}</p>
+    {testing
+      ? <p class="lead"><strong>Dies ist der echte Bookwhen-Kalender.</strong> Wenn du eine Buchung abschließt, kann sie verbindlich und kostenpflichtig sein. Zum Testen reicht es, den Kurs zu öffnen.</p>
+      : <p class="lead">{studio.bookingInfo}</p>}
     {booking ?
       <div class="provider">
-        <p>Der Kursplan wird von Bookwhen bereitgestellt. Wenn du ihn lädst, wird eine Verbindung zu Bookwhen hergestellt. Dort siehst du die freien Plätze und kannst deinen Kurs buchen.</p>
+        <p>Wenn du den Kursplan lädst, stellt dein Browser eine Verbindung zu Bookwhen her. Dort siehst du die aktuellen Termine, Preise und freien Plätze.</p>
         <div class="flex flex-wrap gap-5 items-center">
           <button class="pill primary" id="load-plan" data-src={booking.iframe}>Kursplan laden</button>
           <a class="under" href={booking.schedule} target="_blank" rel="noopener noreferrer">Direkt bei Bookwhen öffnen</a>
@@ -30,6 +38,7 @@ import Demo from './Demo.astro';
     frame.width = '100%';
     document.querySelector('#target')!.append(frame);
     trigger.hidden = true;
-    frame.focus();
+    frame.focus({ preventScroll: true });
+    frame.scrollIntoView({ block: 'nearest' });
   }, { once: true });
 </script>

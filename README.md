@@ -36,6 +36,12 @@ Die Datei [`.pages.yml`](.pages.yml) definiert die Bearbeitungsmaske für [Pages
 
 **In dieses Repository gehören nur Inhalte, die öffentlich sichtbar sein dürfen.** Keine Zugangsdaten, Zahlungsinformationen, Teilnehmerlisten oder privaten Kontaktdaten hochladen. Auch ältere Dateistände bleiben in der Git-Historie.
 
+## Bookwhen ausprobieren
+
+Unter [ /bookwhen/ ](https://yoga.johanneskoller.de/bookwhen/) gibt es eine gesonderte, öffentlich erreichbare Testansicht des echten Kalenders. Die Startseite bleibt im Demomodus, solange `BOOKWHEN_URL` leer ist. Auf der Testseite lädt Bookwhen erst nach einem Klick. Ein Abschluss dort kann eine echte Buchung auslösen. Zum Prüfen des Layouts nur den Termin öffnen. Die Beispielpreise der Startseite gelten hier nicht.
+
+Die Testadresse steht in `src/pages/bookwhen.astro`. Sobald die Produktionsadresse eingerichtet ist, hat sie auch auf dieser Unterseite Vorrang.
+
 ## Buchung und Anzahlung einrichten
 
 Die Website hat keinen Buchungsserver. Bookwhen übernimmt im Livebetrieb die Termin- und Platzverwaltung sowie die Eingabe der Kundendaten. Die Karten auf der Website beschreiben lediglich das Kursangebot.

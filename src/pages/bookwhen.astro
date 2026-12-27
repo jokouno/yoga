@@ -1,0 +1,38 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/lora';
+import '../styles/site.css';
+import { demo, studio } from '../lib/data';
+import Schedule from '../components/Schedule.astro';
+import Logo from '../components/Logo.astro';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{studio.name} · Bookwhen-Kursplan</title>
+  </head>
+  <body>
+    <header class="shell mast flex items-center justify-between" id="start">
+      <Logo />
+      <a class="under" href="/">Zur Startseite</a>
+    </header>
+    <main>
+      <div class="cover">
+        <div class="shell">
+          <h1>{demo ? 'Bookwhen testen' : 'Kurse buchen'}</h1>
+        </div>
+      </div>
+      <Schedule previewUrl="https://bookwhen.com/de/jokouno" />
+    </main>
+  </body>
+</html>
+<style>
+  .cover { background: linear-gradient(90deg, #261608bd, #26160821), url('/bilder/studio.webp') center 55% / cover; color: var(--paper); }
+  h1 { font-size: clamp(2.1rem, 5vw, 5rem); padding-block: clamp(3rem, 6vw, 6rem); }
+  .under { font-size: 1rem; text-align: right; }
+  @media (max-width: 24rem) { .under { font-size: .9rem; } }
+</style>
