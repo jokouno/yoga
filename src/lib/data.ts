@@ -1,12 +1,13 @@
 import studio from '../content/studio.json';
 import { courses } from '../content/kurse.json';
-import { questions } from '../content/fragen.json';
+import { questions as allQuestions } from '../content/fragen.json';
 import privacy from '../content/datenschutz.json';
 import { legalIssues } from './legal';
 import legal from '../content/rechtliches.json';
 import { bookwhenLinks, courseBalance } from './booking';
 
-export { studio, courses, questions, legal, privacy };
+export { studio, courses, legal, privacy };
+export const questions = allQuestions.filter((item: {question: string; draft?: boolean}) => !item.draft);
 export const issues = legalIssues(legal, privacy);
 // Studio content can still be illustrative while the public calendar is live.
 const configured = bookwhenLinks(import.meta.env.BOOKWHEN_URL);
@@ -28,3 +29,6 @@ for (const course of courses) {
   }
   courseBalance(course.price, course.deposit);
 }
+
+// Search visibility is independent of payment and draft legal content.
+export const searchEnabled = import.meta.env.PROD && !!booking && studio.searchVisible === true;

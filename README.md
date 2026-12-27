@@ -53,7 +53,7 @@ Grundlagen zur Prüfung sind insbesondere [§ 5 DDG](https://www.gesetze-im-inte
 
 [Startseite](https://yoga.johanneskoller.de/#kursplan) und [Kalenderseite](https://yoga.johanneskoller.de/bookwhen/) verwenden dieselbe Komponente. Der Browser lädt den öffentlichen Kalender beim Seitenaufruf automatisch und verbindet sich dabei direkt mit Bookwhen. Falls der Browser eingebettete Inhalte blockiert, steht der Direktlink bereit. Unveröffentlichte Einträge bleiben verborgen.
 
-Standard ist `https://bookwhen.com/de/jokouno`. Ohne eigene Umgebungsvariable bleibt die Seite mit den beispielhaften Studioinhalten auf `noindex`. Das ist kein Zugriffsschutz.
+Standard ist `https://bookwhen.com/de/jokouno`. Die Suchfreigabe wird unabhängig davon über Pages CMS gesteuert.
 
 ## Buchung und Anzahlung einrichten
 
@@ -78,6 +78,15 @@ BOOKWHEN_URL=https://bookwhen.com/de/mein-studio
 Cloudflare baut bei einem Push auf `main` mit Node 24 und `npm run build`. Der Befehl `npx wrangler deploy` veröffentlicht über `wrangler.jsonc` die statischen Dateien aus `dist`. Die Subdomain ist dem Worker zugeordnet.
 
 Vor dem regulären Start die Beispieldaten und Rechtstexte ersetzen und `BOOKWHEN_URL` im Build setzen. Für eine Testumgebung ohne Buchung den Schalter `BOOKWHEN_TEST_MODE=1` setzen und neu bauen. Das Entfernen von `BOOKWHEN_URL` allein reaktiviert den Standardkalender. Die externe Buchungsseite bleibt unabhängig von der Website erreichbar.
+
+## Auffindbarkeit und Ortsangaben
+
+In Pages CMS unter **Studio und Startseite** steuert der Schalter „Startseite und Yogastile in Suchmaschinen anzeigen“ die Indexierung beim nächsten Build. Suchmaschinen übernehmen Änderungen erst nach dem erneuten Abruf. Auch bei ausgeschaltetem Schalter bleiben die Seiten für alle erreichbar. Lokale Entwicklung und Testbuchungsmodus setzen immer `noindex`.
+
+- Für die Suche sind die Startseite und eine Seite pro Yogastil unter `/kurse/<kürzel>/` vorgesehen. Verwaltungsseite, separater Kalender und Rechtstexte erhalten `noindex`. [robots.txt](https://yoga.johanneskoller.de/robots.txt) und [Sitemap](https://yoga.johanneskoller.de/sitemap.xml) werden bei jedem Build erzeugt.
+- Der Ortsname erscheint im Seitentitel und in Überschriften. Trage Straße und Postleitzahl nur für einen festen, öffentlich besuchbaren Kursort ein. Nach Freigabe mit `BOOKWHEN_URL` und vollständiger Kursadresse verwendet die Startseite strukturierte Standortdaten. Vorher werden nur Name, Website und Ort der Organisation ausgezeichnet. Für den Vorschauzeitraum ist die Bildindexierung auf den Suchseiten deaktiviert.
+- Ein leeres Feld „Kurzbeschreibung für Suchmaschinen“ erzeugt die Beschreibung aus Ort, Vorname und Yogastilen. Pflege bei jedem Stil die Kurzbeschreibung, die Bildbeschreibung und individuelle Fragen. Bei Änderungen eines bereits verwendeten Kürzels eine permanente Weiterleitung für die bisherige URL einrichten.
+- Die Produktionsadresse steht in [astro.config.mjs](astro.config.mjs). Bei einem Domainwechsel diese Adresse anpassen, alte URLs auf die jeweiligen neuen Seiten umleiten und die neue Sitemap in [Google Search Console](https://search.google.com/search-console/) und [Bing Webmaster Tools](https://www.bing.com/webmasters/) einreichen.
 
 ## Bilder und Schriften
 

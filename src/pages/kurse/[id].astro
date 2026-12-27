@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/lora';
+import '../../styles/site.css';
+import Logo from '../../components/Logo.astro';
+import Icon from '../../components/Icon.astro';
+import SearchHead from '../../components/SearchHead.astro';
+import StudioFooter from '../../components/StudioFooter.astro';
+import { courses, studio, demo } from '../../lib/data';
+import { coursePath, type Course } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return courses.map(course => ({params: {id: course.id}, props: {course}}));
+}
+interface Props { course: Course }
+const { course } = Astro.props;
+const related = courses.filter(c => c.id !== course.id);
+---
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <SearchHead course={course} />
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <header class="shell mast flex items-center justify-between">
+      <Logo/>
+      <a class="pill primary top-action" href="/#kursplan"><Icon name="calendar" size={18}/>Kursplan</a>
+    </header>
+    <main id="inhalt">
+      <div class="band">
+        <div class="shell feature">
+          <div>
+            <nav aria-label="Seitenpfad">
+              <a class="under" href="/">Yoga in {studio.address}</a>
+              <Icon name="next" size={15}/>
+              <span aria-current="page">{course.title}</span>
+            </nav>
+            <h1>{course.title} <span>in {studio.address}</span></h1>
+            <p class="focus">{course.focus}</p>
+            <p class="intro">{course.summary}</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 items-center">
+              <a href="/#kursplan" class="pill primary">Termine mit {studio.teacher} ansehen</a>
+              <a class="text-action" href="/#kurse">Alle Yogastile</a>
+            </div>
+          </div>
+          <img src={course.image} alt={course.imageAlt} width="622" height="622" fetchpriority="high"/>
+        </div>
+      </div>
+      <article class="shell reading">
+        <div>
+          <h2>So kann eine Stunde aussehen</h2>
+          <p>{course.details}</p>
+          {course.guide.map(item => (
+            <section><h2>{item.question}</h2><p>{item.answer}</p></section>
+          ))}
+        </div>
+        <aside>
+          <h2>Dein Kurs in {studio.address}</h2>
+          <p class="meta"><Icon name="pin" />{studio.address} · {studio.teacher}</p>
+          {!demo && <p class="meta"><Icon name="clock" />{course.duration} Minuten</p>}
+          <p>Im Kursplan siehst du, welche Yogastunden aktuell buchbar sind, was sie kosten und wie viele Plätze frei sind.</p>
+          <a class="text-action" href="/#kursplan">Zum Kursplan <Icon name="next" size={17}/></a>
+        </aside>
+      </article>
+      {related.length > 0 && (
+        <section class="band">
+          <div class="shell more">
+            <h2>Weitere Yogastile</h2>
+            <div class="links">
+              {related.map(other =>
+                <a class="related" href={coursePath(other)}>
+                  <img src={other.image} width="84" height="84" loading="lazy" alt=""/>
+                  <span><strong>{other.title}</strong><br/>{other.focus}</span>
+                  <Icon name="next" size={23} />
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+    <StudioFooter />
+  </body>
+</html>
+<style>
+  main { overflow-wrap: anywhere; }
+  .mast .primary { color: white; background: var(--clay); }
+  .mast .primary:hover { background: #763621; }
+  nav, .meta { display: flex; align-items: center; gap: .55rem; }
+  nav { color: var(--muted); font-size: .96rem; margin-bottom: clamp(1.7rem, 3vw, 3rem); flex-wrap: wrap; }
+  .feature, .reading { max-width: 71rem; display: grid; align-items: center; gap: 7%; }
+  .feature { grid-template-columns: 1.15fr 1fr; padding-block: clamp(2.2rem,4vw,4.2rem); }
+  h1 { font-size: clamp(3.2rem,5.25vw,5.6rem); text-wrap: balance; }
+  h1 span { color: var(--clay); display: block; }
+  .focus { font-weight: 600; margin-top: 1.65rem; }
+  .intro { font-size: 1.15rem; color: #594f47; margin: .55rem 0 1.8rem; max-width: 27em; }
+  .feature img { width: 100%; aspect-ratio: 1; border-radius: 1.25rem; object-fit: cover; }
+  .reading { grid-template-columns: 1.8fr 1fr; align-items: start; padding-block: clamp(3rem,6vw,6rem); }
+  h2 { font-size: clamp(1.8rem,2.4vw,2.5rem); margin-bottom: 1rem; }
+  .reading section { margin-top: 2.5rem; }
+  .reading p { line-height: 1.75; white-space: pre-line; }
+  aside { padding: clamp(1.3rem,2vw,2rem); border: 1px solid var(--rule); border-radius: 1rem; }
+  aside h2 { font-size: 1.65rem; }
+  aside p { font-size: 1rem; }
+  .meta + p:not(.meta) { padding-top: 1rem; margin: 1rem 0 .4rem; border-top: 1px solid var(--rule); }
+  .more { max-width: 71rem; padding-block: clamp(2.6rem,4.8vw,4.8rem); }
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; margin-top: 1.7rem; }
+  .related { display: flex; gap: 1rem; align-items: center; font-size: 1rem; }
+  .related strong { color: var(--clay); font-size: 1.2rem; }
+  .related:hover strong { text-decoration: underline; text-underline-offset: .25rem; }
+  .related img { border-radius: .75rem; width: clamp(4rem,9vw,5.25rem); }
+  .related span { flex: 1; }
+  @media (max-width: 52rem) {
+    .reading, .feature, .links { grid-template-columns: 1fr; gap: 2rem; }
+    .feature img { aspect-ratio: 1.5; object-position: center 32%; }
+    .feature, .reading, .more { max-width: 36rem; }
+    .feature .intro { font-size: 1.06rem; }
+    .feature h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
+  }
+</style>

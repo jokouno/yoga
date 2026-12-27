@@ -1,43 +1,91 @@
 {
   "courses": [
     {
-      "id": "hatha",
+      "id": "hatha-yoga",
       "title": "Hatha Yoga",
       "category": "Sanft",
       "level": "Alle Level",
       "image": "/bilder/hatha.webp",
-      "summary": "Schritt für Schritt lernst du die Grundhaltungen kennen und verbindest sie mit deinem Atem.",
-      "details": "Wir beginnen im Sitzen, mobilisieren Schultern und Rücken und üben anschließend im Stand. Zwischen den Haltungen bleibt Zeit für Fragen und kleine Pausen. Ideal für deinen Einstieg oder wenn du nach einer Pause zurückkommst.",
+      "summary": "Du lernst die Grundhaltungen Schritt für Schritt kennen. Zwischen zwei Bewegungen bleibt Zeit, den eigenen Atem zu spüren.",
+      "details": "Eine Hatha-Stunde kann im Sitzen beginnen. Nach ein paar ruhigen Atemzügen bewegst du Schultern und Rücken. Dann folgen Haltungen im Stehen, zum Beispiel der Baum. Dabei verlagerst du dein Gewicht auf ein Bein. Der andere Fuß kann mit den Zehen am Boden bleiben. So kannst du erst einmal ausprobieren, wie sich das Gleichgewicht verändert.",
       "duration": 60,
       "meetings": 8,
       "price": 120,
-      "deposit": 30
+      "deposit": 30,
+      "imageAlt": "Eine Frau sitzt mit geschlossenen Augen im Schneidersitz und legt die Hände auf die Knie.",
+      "focus": "Yoga für Anfänger und Wiedereinsteiger",
+      "guide": [
+        {
+          "question": "Ist Hatha Yoga ein guter Einstieg?",
+          "answer": "Wenn du gern genau hinschaust und zwischendurch Fragen stellst, passt Hatha Yoga gut zu dir. Du hast mehrere Atemzüge Zeit, um in einer Haltung anzukommen. Gerade nach einer längeren Pause kannst du so in Ruhe herausfinden, welche Variante sich heute gut anfühlt."
+        },
+        {
+          "question": "Muss ich für die erste Stunde beweglich sein?",
+          "answer": "Du kannst auch anfangen, wenn du mit den Händen noch lange nicht an die Füße kommst. In einer Vorbeuge lassen sich die Knie beugen und die Hände auf Blöcke stützen. Wie weit du nach unten kommst, spielt dabei keine Rolle."
+        },
+        {
+          "question": "Wie unterscheidet sich Hatha von Vinyasa?",
+          "answer": "Beide Stile kennen viele der gleichen Haltungen. Im Hatha übst du sie oft einzeln und kannst eine Bewegung unterbrechen, um dir die Fußstellung noch einmal anzusehen. Im Vinyasa gehören die Übergänge selbst zur Abfolge."
+        }
+      ]
     },
     {
-      "id": "vinyasa",
+      "id": "vinyasa-flow",
       "title": "Vinyasa Flow",
       "category": "Dynamisch",
       "level": "Mit Vorerfahrung",
       "image": "/bilder/vinyasa.webp",
-      "summary": "Mit jedem Atemzug wechselst du fließend von einer Haltung in die nächste.",
-      "details": "Nach dem Aufwärmen kombinieren wir Sonnengrüße, Balanceübungen und kräftigende Haltungen zu einer fließenden Abfolge. Zum Schluss nehmen wir uns Zeit zum Nachspüren. Hilfreich ist, wenn du den herabschauenden Hund und die Kriegerhaltungen schon kennst.",
+      "summary": "Im Vinyasa Yoga verbindest du einzelne Haltungen zu einer fließenden Folge. Dein Atem gibt das Tempo vor.",
+      "details": "Ein Sonnengruß zeigt gut, was mit „Flow“ gemeint ist. Beim Einatmen steigen die Arme, beim Ausatmen folgt eine Vorbeuge. Später kommen Standhaltungen und Balanceübungen hinzu. Eine kurze Folge kann sich mehrmals wiederholen. Sobald du den Ablauf kennst, kannst du dich ganz auf den Rhythmus konzentrieren.",
       "duration": 75,
       "meetings": 8,
       "price": 144,
-      "deposit": 36
+      "deposit": 36,
+      "imageAlt": "Eine Yogini steht mit seitlich ausgestreckten Armen in der Haltung Krieger II.",
+      "focus": "Dynamisches Yoga mit Vorerfahrung",
+      "guide": [
+        {
+          "question": "Wie viel Erfahrung brauche ich?",
+          "answer": "Es hilft, wenn dir der herabschauende Hund und die Kriegerhaltungen schon vertraut sind. Dann kannst du eine Ansage hören und weiterüben, ohne jedes Mal zur Lehrerin schauen zu müssen. Die Reihenfolge musst du vorher nicht kennen."
+        },
+        {
+          "question": "Was passiert, wenn ich aus dem Takt komme?",
+          "answer": "Lass einen Übergang aus und steige an der nächsten vertrauten Stelle wieder ein. Wenn eine Sequenz auf der zweiten Seite wiederholt wird, hast du noch einmal Gelegenheit, sie in deinem Tempo auszuprobieren."
+        },
+        {
+          "question": "Ist ein Flow immer schnell?",
+          "answer": "Auch ein langsamer Flow kann fordernd sein. Wenn du etwa vom Krieger II in den seitlichen Winkel wechselst, bleiben die Beine aktiv, während sich der Oberkörper bewegt. Am Ende einer Stunde werden die Übergänge meist ruhiger und es bleibt Zeit zum Ausruhen."
+        }
+      ]
     },
     {
-      "id": "yin",
+      "id": "yin-yoga",
       "title": "Yin Yoga",
       "category": "Entspannend",
       "level": "Alle Level",
       "image": "/bilder/yin.webp",
-      "summary": "Mit Kissen und Decken unterstützt, bleibst du mehrere Minuten in ruhigen Haltungen.",
-      "details": "Wir üben vor allem im Sitzen und Liegen. Du richtest dich mit Hilfsmitteln bequem ein und entscheidest selbst, wie weit du in eine Dehnung gehst. Ein guter Kurs, wenn du dir nach einem vollen Tag Ruhe wünschst.",
+      "summary": "Im Yin Yoga bleibst du mehrere Minuten in einer Haltung. Kissen und Decken helfen dir, bequem zur Ruhe zu kommen.",
+      "details": "Viele Haltungen im Yin Yoga finden im Sitzen oder Liegen statt. In der Kindhaltung kannst du zum Beispiel den Oberkörper auf einem langen Kissen ablegen. Zwischen zwei Haltungen gibt es eine Pause. Du kannst dich auf den Rücken legen und wahrnehmen, wie sich die beiden Körperseiten anfühlen.",
       "duration": 75,
       "meetings": 6,
       "price": 108,
-      "deposit": 27
+      "deposit": 27,
+      "imageAlt": "Eine Yogini ruht in der Kindhaltung mit dem Oberkörper auf einem langen Kissen.",
+      "focus": "Ruhiges Yoga für jedes Erfahrungsniveau",
+      "guide": [
+        {
+          "question": "Kann ich ohne Yoga-Erfahrung mitmachen?",
+          "answer": "Ja. Du hast Zeit, die Kissen und Decken in Ruhe auszurichten und deine Position zu verändern. Wenn du gern eine Weile bei einer Übung bleibst und wenig Übergänge möchtest, ist Yin Yoga ein guter Einstieg."
+        },
+        {
+          "question": "Was ziehe ich zum Yin Yoga an?",
+          "answer": "Wähle weiche Kleidung, in der du bequem sitzen und liegen kannst. Da du dich während der Stunde wenig bewegst, sind warme Socken und ein Pullover für die längeren Ruhephasen praktisch."
+        },
+        {
+          "question": "Worin liegt der Unterschied zu Hatha Yoga?",
+          "answer": "Im Hatha wechselst du häufiger zwischen aktiven Standhaltungen, Gleichgewichtsübungen und Pausen. Beim Yin gibt es weniger Wechsel. Du kannst dich mit einem Kissen abstützen und musst die Position nicht so lange durch Muskelkraft halten."
+        }
+      ]
     }
   ]
 }

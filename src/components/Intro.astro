@@ -1,9 +1,9 @@
 ---
-import { studio, courses } from '../lib/data';
+import { studio, courses, questions } from '../lib/data';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Close from './Close.astro';
-const nav = [['start','Start'], ['kurse','Kurse'], ['kursplan','Kursplan'], ['ueber-mich','Über mich'], ['faq','FAQ'], ['kontakt',studio.email ? 'Kontakt' : 'Kursort']];
+const nav = [['start','Start'], ['kurse','Kurse'], ['kursplan','Kursplan'], ['ueber-mich','Über mich'], ...(questions.length ? [['faq','FAQ']] : []), ['kontakt',studio.email ? 'Kontakt' : 'Kursort']];
 const gallery = [
   {url:studio.room, label:'Im Studio'},
   ...courses.map(course => ({url: course.image, label: course.title})),
@@ -11,7 +11,7 @@ const gallery = [
 ];
 ---
 <section id="start" class="hero" aria-labelledby="headline">
-  <img class="hero-image" src={studio.hero} fetchpriority="high" alt="" width="1886" height="834" />
+  <img class="hero-image" src={studio.hero} fetchpriority="high" alt={studio.heroAlt} width="1886" height="834" />
   <header class="shell mast flex items-center justify-between">
     <Logo />
     <nav id="navigation" aria-label="Hauptmenü">
@@ -25,7 +25,10 @@ const gallery = [
     </div>
   </header>
   <div class="shell hero-body">
-    <h1 id="headline">{studio.headline}<br />{studio.second} <em>{studio.emphasis}</em></h1>
+    <h1 id="headline">
+      <span class="hero-place">Yoga in {studio.address} mit {studio.teacher}</span>{' '}
+      {studio.headline}<br />{studio.second} <em>{studio.emphasis}</em>
+    </h1>
     <p>{studio.intro}</p>
     <div class="actions flex gap-3 flex-wrap items-center">
       <a href="#kurse" class="pill primary">Kurse entdecken</a>

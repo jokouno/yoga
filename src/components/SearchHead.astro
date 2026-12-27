@@ -1,0 +1,58 @@
+---
+import { courses, studio, demo, searchEnabled } from '../lib/data';
+import { asJsonLd, coursePath, homeDescription, studioSchema, type Course } from '../lib/seo';
+
+interface Props { course?: Course }
+const { course } = Astro.props;
+const site = Astro.site!;
+const url = new URL(course ? coursePath(course) : '/', site).href;
+const title = course
+  ? `${course.title} in ${studio.address} | ${studio.name}`
+  : `Yoga in ${studio.address} mit ${studio.teacher} | ${studio.name}`;
+const description = course
+  ? `${course.title} in ${studio.address}. ${course.summary}`
+  : homeDescription(studio, courses);
+const image = new URL(course?.image ?? studio.hero, site).href;
+const imageAlt = course?.imageAlt ?? studio.heroAlt;
+const website = new URL('#website', site).href;
+const organization = studioSchema(studio, site, demo);
+const page = {
+  '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description,
+  inLanguage: 'de-DE', isPartOf: { '@id': website },
+  about: course ? { '@type': 'Thing', name: course.title } : { '@id': organization['@id'] },
+  ...(course ? { breadcrumb: { '@id': url + '#pfad' } } : {})
+};
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': course ? [page, {
+    '@type': 'BreadcrumbList', '@id': url + '#pfad',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Yoga in ' + studio.address, item: site.href },
+      { '@type': 'ListItem', position: 2, name: course.title, item: url }
+    ]
+  }] : [
+    { '@type': 'WebSite', '@id': website, url: site.href, name: studio.name, inLanguage: 'de-DE',
+      publisher: { '@id': organization['@id'] } },
+    organization,
+    page
+  ]
+};
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={!searchEnabled ? 'noindex,follow' : demo ? 'index,follow,noimageindex' : 'index,follow,max-image-preview:large'} />
+<link rel="canonical" href={url} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#4a3325" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:site_name" content={studio.name} />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content={course ? 'summary' : 'summary_large_image'} />
+{searchEnabled && <script type="application/ld+json" is:inline set:html={asJsonLd(data)} />}

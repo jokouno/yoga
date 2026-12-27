@@ -1,12 +1,12 @@
 {
   "questions": [
     {
-      "question": "Welcher Kurs eignet sich für den Einstieg?",
-      "answer": "Im Hatha Yoga üben wir die Grundhaltungen mit ausführlichen Erklärungen. Wenn du vor allem zur Ruhe kommen möchtest, kannst du auch direkt mit Yin Yoga beginnen."
+      "question": "Welcher Yogastil passt zu mir als Anfänger?",
+      "answer": "Wenn du die Grundhaltungen in Ruhe kennenlernen möchtest, bietet sich Hatha Yoga an. Bei Yin Yoga übst du vor allem im Sitzen und Liegen. Für Vinyasa Flow ist es hilfreich, wenn du die wichtigsten Haltungen schon kennst."
     },
     {
       "question": "Was sollte ich zur ersten Stunde mitbringen?",
-      "answer": "Bequeme Kleidung, eine Wasserflasche und etwas Warmes für die Schlussentspannung reichen aus. Eine Matte kannst du dir im Studio ausleihen."
+      "answer": "Bequeme Kleidung, eine Wasserflasche und etwas Warmes für die Schlussentspannung sind ein guter Anfang. Sieh vorab beim jeweiligen Termin nach, ob du eine eigene Matte mitbringen solltest."
     },
     {
       "question": "Kann ich die Anzahlung überweisen?",
@@ -18,7 +18,8 @@
     },
     {
       "question": "Test Frage",
-      "answer": "Test Antwort"
+      "answer": "Test Antwort",
+      "draft": true
     }
   ]
 }

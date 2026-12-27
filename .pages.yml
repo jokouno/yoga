@@ -22,12 +22,27 @@ content:
       - {name: emphasis, label: Hervorgehobenes Wort am Ende, type: string, required: true}
       - {name: intro, label: Einleitung, type: text, required: true}
       - {name: hero, label: Titelbild im Querformat, type: image, required: true}
+      - {name: heroAlt, label: Bildbeschreibung für das Titelbild, type: string, required: true}
       - {name: room, label: Studiofoto, type: image, required: true}
       - {name: teacher, label: Vorname, type: string, required: true}
       - {name: portrait, label: Porträt, type: image, required: true}
       - {name: about, label: Über mich, type: text, required: true}
       - {name: space, label: Hinweise zum Studio, type: text, required: true}
-      - {name: address, label: Kursort, type: string, required: true}
+      - {name: address, label: Stadt des Kursorts, type: string, required: true, description: Nur den Ortsnamen eintragen. Er erscheint auch in den Seitentiteln.}
+      - {name: street, label: Öffentliche Studioadresse mit Hausnummer, type: string, description: Nur für einen festen Kursort. Keine private Anschrift.}
+      - name: postalCode
+        label: Postleitzahl des Kursorts
+        type: string
+        pattern: '^([0-9]{5})?$'
+      - {name: directions, label: Wegbeschreibung oder Hinweise zur Anfahrt, type: text}
+      - name: searchVisible
+        label: Startseite und Yogastile in Suchmaschinen anzeigen
+        type: boolean
+        description: Ausgeschaltet erhalten alle Seiten ein noindex-Signal. Die Website bleibt weiterhin öffentlich erreichbar.
+      - name: description
+        label: Kurzbeschreibung für Suchmaschinen
+        type: text
+        description: Leer lassen für einen automatisch erstellten Text mit Ort und Yogastilen.
       - {name: email, label: Öffentliche E-Mail-Adresse, type: string, description: Zum Ausblenden leer lassen.}
       - {name: news, label: Aktueller Hinweis über den Kursen, type: text, description: Zum Ausblenden leer lassen.}
       - {name: bookingInfo, label: Hinweis zur Zahlung nach der Freigabe, type: text, required: true}
@@ -48,10 +63,10 @@ content:
         fields:
           - {name: title, label: Kursname, type: string, required: true}
           - name: id
-            label: Eindeutiges Kürzel
+            label: Kürzel für die Internetadresse
             type: string
             pattern: '^[a-z0-9-]+$'
-            description: Nur Kleinbuchstaben a bis z, Ziffern und Bindestriche verwenden.
+            description: Nach der Veröffentlichung beibehalten, damit Links gültig bleiben. Nur Kleinbuchstaben a bis z, Ziffern und Bindestriche verwenden.
             required: true
           - name: category
             label: Stil
@@ -61,8 +76,20 @@ content:
             required: true
           - {name: level, label: Erfahrungsstufe, type: string, required: true}
           - {name: image, label: Bild, type: image, required: true}
+          - {name: imageAlt, label: Bildbeschreibung, type: string, required: true}
+          - {name: focus, label: Schwerpunkt und Zielgruppe, type: string, required: true}
           - {name: summary, label: Kurze Beschreibung, type: text, required: true}
           - {name: details, label: Ausführliche Beschreibung, type: text, required: true}
+          - name: guide
+            label: Fragen zum Yogastil
+            type: object
+            list:
+              min: 1
+              collapsible: {collapsed: true, summary: "{question}"}
+            required: true
+            fields:
+              - {name: question, label: Frage, type: string, required: true}
+              - {name: answer, label: Antwort, type: text, required: true}
           - {name: duration, label: Dauer in Minuten, type: number, required: true, options: {min: 1}}
           - {name: meetings, label: Testkalender – Anzahl der Termine, type: number, required: true, options: {min: 1}}
           - {name: price, label: Testkalender – Kursgebühr in Euro, type: number, required: true, options: {min: 1}}
@@ -84,6 +111,7 @@ content:
         fields:
           - {name: question, label: Frage, type: string, required: true}
           - {name: answer, label: Antwort, type: text, required: true}
+          - {name: draft, label: Entwurf auf der Website ausblenden, type: boolean, description: Auch Entwürfe sind im öffentlichen GitHub-Repository lesbar.}
 
   - name: legal
     label: Impressum und Anbieterangaben

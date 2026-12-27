@@ -1,0 +1,25 @@
+---
+import { studio, demo, booking } from '../lib/data';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import FooterLinks from './FooterLinks.astro';
+---
+<footer id="kontakt">
+  <div class="shell">
+    <div class="contact">
+      <Logo />
+      <div class="space-y-3">
+        <h2>{studio.email ? 'Kontakt und Kursort' : 'Kursort'}</h2>
+        <p class="flex items-center gap-3">
+          <Icon name="pin" />
+          <span>{studio.street && <>{studio.street}<br/></>}{[studio.postalCode, studio.address].filter(Boolean).join(' ')}</span>
+        </p>
+        {studio.directions && <p class="max-w-sm whitespace-pre-line">{studio.directions}</p>}
+        {studio.email && <p class="flex items-center gap-3"><Icon name="mail" /><a class="under" href={'mailto:' + studio.email}>{studio.email}</a></p>}
+      </div>
+      <a href="/#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
+    </div>
+    {demo && <div data-nosnippet class="demo-info">Studiovorschau mit Beispielinhalten und KI-generierten Bildern. {booking ? 'Für Buchungen gelten die Angaben im Bookwhen-Kalender.' : 'Testbetrieb ohne echte Buchung.'}</div>}
+    <FooterLinks />
+  </div>
+</footer>

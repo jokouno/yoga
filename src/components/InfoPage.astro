@@ -2,7 +2,7 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/lora';
 import '../styles/site.css';
-import { studio, issues, demo } from '../lib/data';
+import { studio, issues } from '../lib/data';
 import Logo from './Logo.astro';
 import FooterLinks from './FooterLinks.astro';
 interface Props { title: string; admin?: boolean; }
@@ -13,7 +13,7 @@ const { title, admin = false } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {(admin || demo || issues.length > 0) && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="robots" content={admin ? "noindex,nofollow" : "noindex,follow"} />
     <link rel="icon" href="/favicon.svg" />
     <title>{title} · {studio.name}</title>
   </head>

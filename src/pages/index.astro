@@ -7,20 +7,14 @@ import Intro from '../components/Intro.astro';
 import Courses from '../components/Courses.astro';
 import Schedule from '../components/Schedule.astro';
 import Icon from '../components/Icon.astro';
-import Logo from '../components/Logo.astro';
-import FooterLinks from '../components/FooterLinks.astro';
-import { studio, questions, demo, booking } from '../lib/data';
+import SearchHead from '../components/SearchHead.astro';
+import StudioFooter from '../components/StudioFooter.astro';
+import { studio, questions, demo } from '../lib/data';
 ---
 <!doctype html>
 <html lang="de">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={studio.intro}/>
-    <meta name="theme-color" content="#4a3325"/>
-    {demo && <meta name="robots" content="noindex,nofollow"/>}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-    <title>{studio.name} – Yoga mit {studio.teacher} in {studio.address}{demo ? ' · Vorschau' : ''}</title>
+    <SearchHead />
   </head>
   <body>
     <a class="skip" href="#kurse">Zum Kursangebot springen</a>
@@ -28,7 +22,7 @@ import { studio, questions, demo, booking } from '../lib/data';
       <Intro />
       <Courses />
       <Schedule />
-      <section id="ueber-mich" class="shell section teacher" aria-labelledby="teacher-name">
+      <section data-nosnippet={demo ? "true" : undefined} id="ueber-mich" class="shell section teacher" aria-labelledby="teacher-name">
         <img src={studio.portrait} width="622" height="622" alt={demo ? 'Beispielporträt der Yogalehrerin' : studio.teacher} loading="lazy" />
         <div>
           <p class="kicker">Über mich</p>
@@ -38,7 +32,7 @@ import { studio, questions, demo, booking } from '../lib/data';
           {studio.email && <a class="text-action" href="#kontakt"><Icon name="mail" />Kontakt aufnehmen</a>}
         </div>
       </section>
-      <section id="faq" aria-labelledby="faq-title" class="shell section faq">
+      {questions.length > 0 && <section id="faq" aria-labelledby="faq-title" class="shell section faq">
         <h2 id="faq-title">Häufige Fragen</h2>
         <div>
           {questions.map(({question, answer}) =>
@@ -48,23 +42,9 @@ import { studio, questions, demo, booking } from '../lib/data';
             </details>
           )}
         </div>
-      </section>
+      </section>}
     </main>
-    <footer id="kontakt">
-      <div class="shell">
-        <div class="contact">
-          <Logo />
-          <div class="space-y-3">
-            <h2>{studio.email ? 'Kontakt' : 'Kursort'}</h2>
-            <p class="flex items-center gap-3"><Icon name="pin" />{studio.address}</p>
-            {studio.email && <p class="flex items-center gap-3"><Icon name="mail" /><a class="under" href={'mailto:' + studio.email}>{studio.email}</a></p>}
-          </div>
-          <a href="#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
-        </div>
-        {demo && <p class="demo-info">Studiovorschau mit Beispielinhalten und KI-generierten Bildern. {booking ? 'Für Buchungen gelten die Angaben im Bookwhen-Kalender.' : 'Testbetrieb ohne echte Buchung.'}</p>}
-        <FooterLinks />
-      </div>
-    </footer>
+    <StudioFooter />
     <script>
       document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button => {
         button.addEventListener('click', () => {

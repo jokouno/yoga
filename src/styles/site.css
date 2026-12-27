@@ -78,6 +78,12 @@ h3 { font-size: clamp(1.7rem, 2.25vw, 2.45rem); }
 #menu { display: none; }
 .hero-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 3.5rem 5.6rem; }
 h1 { font-size: clamp(4.05rem, 5.96vw, 7rem); line-height: 1.065; letter-spacing: -.06em; }
+.hero-place {
+  display: flex; align-items: center; gap: .85rem; margin-bottom: 1.15rem;
+  font: 600 clamp(.8rem, 1vw, .975rem)/1.4 'DM Sans Variable', sans-serif;
+  letter-spacing: .14em; color: #ffdfc5; text-transform: uppercase;
+}
+.hero-place::before { content: ''; width: 2.2rem; height: 1px; background: currentColor; }
 h1 em { font-weight: 400; color: #ffdfc5; }
 .hero-body p { font-size: clamp(1.12rem, 1.37vw, 1.36rem); margin-block: 1.45rem 2rem; max-width: 24em; line-height: 1.53; text-wrap: pretty; }
 .hero .primary { color: #332115; background: #f5cfac; }
@@ -224,6 +230,7 @@ input[type=radio] { accent-color: var(--clay); width: 1.15rem; height: 1.15rem; 
   .mast > div { gap: .45rem; }
   .hero-body { padding-block: calc(var(--photo) * .846 - 4.65rem) 2.5rem; }
   h1 { font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.07; }
+  .hero-place { margin-bottom: .65rem; }
   .hero-body p { width: 100%; font-size: 1.065rem; margin-block: 1rem 1.4rem; }
   .actions { gap: .58rem; }
   .actions .pill { padding-inline: 1.15rem; min-height: 3.08rem; font-size: .96rem; }
