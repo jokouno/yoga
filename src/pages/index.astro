@@ -20,7 +20,7 @@ import { studio, questions, legal, demo, booking } from '../lib/data';
     <meta name="theme-color" content="#4a3325"/>
     {demo && <meta name="robots" content="noindex,nofollow"/>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-    <title>{studio.name} – Yogakurse{demo ? ' · Vorschau' : ''}</title>
+    <title>{studio.name} – Yoga mit {studio.teacher} in {studio.address}{demo ? ' · Vorschau' : ''}</title>
   </head>
   <body>
     <a class="skip" href="#kurse">Zum Kursangebot springen</a>
@@ -35,7 +35,7 @@ import { studio, questions, legal, demo, booking } from '../lib/data';
           <h2 id="teacher-name">Hallo, ich bin {studio.teacher}.</h2>
           <p>{studio.about}</p>
           <p>{studio.space}</p>
-          <a class="text-action" href="#kontakt"><Icon name="mail" />Kontakt aufnehmen</a>
+          {studio.email && <a class="text-action" href="#kontakt"><Icon name="mail" />Kontakt aufnehmen</a>}
         </div>
       </section>
       <section id="faq" aria-labelledby="faq-title" class="shell section faq">
@@ -55,10 +55,9 @@ import { studio, questions, legal, demo, booking } from '../lib/data';
         <div class="contact">
           <Logo />
           <div class="space-y-3">
-            <h2>Kontakt</h2>
+            <h2>{studio.email ? 'Kontakt' : 'Kursort'}</h2>
             <p class="flex items-center gap-3"><Icon name="pin" />{studio.address}</p>
-            <p class="flex items-center gap-3"><Icon name="mail" />{demo && studio.email.endsWith('.example')
-              ? studio.email : <a class="under" href={'mailto:' + studio.email}>{studio.email}</a>}</p>
+            {studio.email && <p class="flex items-center gap-3"><Icon name="mail" /><a class="under" href={'mailto:' + studio.email}>{studio.email}</a></p>}
           </div>
           <a href="#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
         </div>

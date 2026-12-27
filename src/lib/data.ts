@@ -13,7 +13,7 @@ export const booking = import.meta.env.BOOKWHEN_TEST_MODE === '1'
   : configured ?? bookwhenLinks('https://bookwhen.com/de/jokouno');
 
 if (configured && (
-  studio.email.endsWith('.example') || studio.address.includes('Beispielweg')
+  !studio.email?.trim() || studio.email.endsWith('.example') || !studio.address?.trim()
   || [legal.imprint, legal.privacy].some(value => !value?.trim() || value.toLowerCase().includes('vorschau'))
 )) throw new Error('Ersetze vor der Live-Schaltung die Beispielkontaktdaten und beide Rechtstexte.');
 

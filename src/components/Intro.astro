@@ -3,7 +3,7 @@ import { studio, courses } from '../lib/data';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Close from './Close.astro';
-const nav = [['start','Start'], ['kurse','Kurse'], ['kursplan','Kursplan'], ['ueber-mich','Über mich'], ['faq','FAQ'], ['kontakt','Kontakt']];
+const nav = [['start','Start'], ['kurse','Kurse'], ['kursplan','Kursplan'], ['ueber-mich','Über mich'], ['faq','FAQ'], ['kontakt',studio.email ? 'Kontakt' : 'Kursort']];
 const gallery = [
   {url:studio.room, label:'Im Studio'},
   ...courses.map(course => ({url: course.image, label: course.title})),

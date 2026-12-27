@@ -20,7 +20,7 @@ content:
       - {name: about, label: Über mich, type: text, required: true}
       - {name: space, label: Hinweise zum Studio, type: text, required: true}
       - {name: address, label: Anschrift, type: string, required: true}
-      - {name: email, label: Öffentliche E-Mail-Adresse, type: string, required: true}
+      - {name: email, label: Öffentliche E-Mail-Adresse, type: string, description: Zum Ausblenden leer lassen.}
       - {name: news, label: Aktueller Hinweis über den Kursen, type: text, description: Zum Ausblenden leer lassen.}
       - {name: bookingInfo, label: Hinweis zur Zahlung, type: text, required: true}
 

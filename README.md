@@ -1,6 +1,6 @@
-# Luma Yoga
+# Buddha Bei Die Fisch
 
-Deutschsprachige Astro-Website mit TypeScript und Tailwind CSS. Bilder und Studiotexte sind Beispiele. Der eingebettete Bookwhen-Kalender ist echt. Über ihn können kostenpflichtige Buchungen entstehen.
+Deutschsprachige Astro-Website mit TypeScript und Tailwind CSS. Yogakurse mit Elo in Aurich. Bilder und Teile der Studiotexte sind Beispiele. Der eingebettete Bookwhen-Kalender ist echt. Über ihn können kostenpflichtige Buchungen entstehen.
 
 ![Beispiel für die Startseite](public/bilder/yoga.webp)
 

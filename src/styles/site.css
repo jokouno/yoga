@@ -55,8 +55,17 @@ h3 { font-size: clamp(1.7rem, 2.25vw, 2.45rem); }
   background: linear-gradient(90deg, #25140688, #341f1020 61%, transparent 85%),
               linear-gradient(180deg, #21140961, transparent 27%, transparent 80%, #27180742); }
 .mast { min-height: clamp(5.5rem, 6.7vw, 7rem); position: relative; gap: 1rem; z-index: 2; }
-.brand { font-size: clamp(1.65rem, 2.03vw, 2.4rem); letter-spacing: -.055em; white-space: nowrap; }
+.brand { font-size: clamp(1.65rem, 2.03vw, 2.4rem); letter-spacing: -.045em; }
 .brand svg { width: 1.72em; height: auto; }
+.brand span { text-wrap: balance; }
+@media (max-width: 70rem) {
+  .mast .brand span { max-width: 5.65em; line-height: 1.03; }
+  .mast .brand { min-width: 0; }
+}
+@media (max-width: 23rem) {
+  .mast .brand { gap: .35rem; }
+  .mast .brand svg { width: 1.42em; }
+}
 #navigation { display: flex; gap: clamp(1.25rem, 2.5vw, 3rem); align-items: center; }
 #navigation a { font-size: 1rem; font-weight: 500; padding-block: .4rem; position: relative; }
 #navigation a::after {
