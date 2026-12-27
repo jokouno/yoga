@@ -38,7 +38,7 @@ Die Datei [`.pages.yml`](.pages.yml) definiert die Bearbeitungsmaske für [Pages
 
 ## Eingebetteter Kalender
 
-[Startseite](https://yoga.johanneskoller.de/#kursplan) und [Kalenderseite](https://yoga.johanneskoller.de/bookwhen/) verwenden dieselbe Komponente. Besucher laden den öffentlichen Kalender über **Kursplan laden**. Ohne JavaScript oder bei Problemen mit eingebetteten Inhalten steht der Direktlink bereit. Unveröffentlichte Einträge bleiben verborgen.
+[Startseite](https://yoga.johanneskoller.de/#kursplan) und [Kalenderseite](https://yoga.johanneskoller.de/bookwhen/) verwenden dieselbe Komponente. Der Browser lädt den öffentlichen Kalender beim Seitenaufruf automatisch und verbindet sich dabei direkt mit Bookwhen. Falls der Browser eingebettete Inhalte blockiert, steht der Direktlink bereit. Unveröffentlichte Einträge bleiben verborgen.
 
 Standard ist `https://bookwhen.com/de/jokouno`. Ohne eigene Umgebungsvariable bleibt die Seite mit den beispielhaften Studioinhalten auf `noindex`. Das ist kein Zugriffsschutz.
 

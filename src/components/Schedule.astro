@@ -11,41 +11,25 @@ import Demo from './Demo.astro';
           ? 'Hier findest du alle veröffentlichten Termine mit aktuellen Preisen und freien Plätzen. Buchungen über Bookwhen sind echt und können kostenpflichtig sein.'
           : studio.bookingInfo}</p>
         <div class="provider">
-          <div id="intro-plan">
-            <p>Mit „Kursplan laden“ öffnest du den Kalender direkt auf dieser Seite. Dein Browser verbindet sich dafür mit Bookwhen.</p>
-          </div>
-          <div class="flex flex-wrap gap-5 items-center">
-            <button type="button" class="pill primary" id="load-plan" data-src={booking.iframe} aria-controls="target" hidden>Kursplan laden</button>
+          <div class="flex">
             <a class="under" href={booking.schedule} target="_blank" rel="noopener noreferrer">Direkt bei Bookwhen öffnen</a>
           </div>
-          <div id="target"></div>
+          <iframe
+            src={booking.iframe}
+            title="Kursplan und Buchung über Bookwhen"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            width="100%"
+            height="900"
+          ></iframe>
         </div>
       </>
     ) : <Demo/>}
   </div>
 </section>
-<script>
-  const trigger = document.querySelector<HTMLButtonElement>('#load-plan');
-  if (trigger) {
-    trigger.hidden = false;
-    trigger.addEventListener('click', () => {
-      const frame = document.createElement('iframe');
-      frame.title = 'Kursplan und Buchung über Bookwhen';
-      frame.src = trigger.dataset.src!;
-      frame.referrerPolicy = 'no-referrer';
-      frame.height = '900';
-      frame.width = '100%';
-      document.querySelector('#target')!.append(frame);
-      trigger.hidden = true;
-      document.querySelector('#intro-plan')?.remove();
-      frame.focus({ preventScroll: true });
-      frame.scrollIntoView({ block: 'start' });
-    }, { once: true });
-  }
-</script>
 <style>
   @media (max-width: 40rem) {
-    .provider:has(iframe) { margin-inline: -5vw; padding: 1rem .25rem .25rem; }
-    .provider:has(iframe) a { margin-inline: auto; }
+    .provider { margin-inline: -5vw; padding: 1rem .25rem .25rem; }
+    .provider a { margin-inline: auto; }
   }
 </style>
