@@ -1,0 +1,20 @@
+{
+  "questions": [
+    {
+      "question": "Welcher Kurs eignet sich für den Einstieg?",
+      "answer": "Im Hatha Yoga üben wir die Grundhaltungen mit ausführlichen Erklärungen. Wenn du vor allem zur Ruhe kommen möchtest, kannst du auch direkt mit Yin Yoga beginnen."
+    },
+    {
+      "question": "Was sollte ich zur ersten Stunde mitbringen?",
+      "answer": "Bequeme Kleidung, eine Wasserflasche und etwas Warmes für die Schlussentspannung reichen aus. Eine Matte kannst du dir im Studio ausleihen."
+    },
+    {
+      "question": "Kann ich die Anzahlung überweisen?",
+      "answer": "Ja. Wähle bei der Buchung die Überweisung. Du erhältst die Bankverbindung, den Verwendungszweck und den Zahlungstermin in den Buchungshinweisen. Der Zahlungseingang wird im Studio geprüft."
+    },
+    {
+      "question": "Was passiert, wenn ich einen Termin verpasse?",
+      "answer": "Melde dich möglichst früh per E-Mail. Wenn in einer anderen Gruppe ein Platz frei ist, schauen wir gemeinsam nach einem Ersatztermin. Die genauen Bedingungen findest du vor Abschluss deiner Buchung."
+    }
+  ]
+}

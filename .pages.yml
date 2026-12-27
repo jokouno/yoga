@@ -1,0 +1,79 @@
+media:
+  input: public/bilder
+  output: /bilder
+
+content:
+  - name: studio
+    label: Studio und Startseite
+    type: file
+    path: src/content/studio.json
+    fields:
+      - {name: name, label: Studioname, type: string, required: true}
+      - {name: headline, label: Überschrift erste Zeile, type: string, required: true}
+      - {name: second, label: Überschrift zweite Zeile, type: string, required: true}
+      - {name: emphasis, label: Hervorgehobenes Wort am Ende, type: string, required: true}
+      - {name: intro, label: Einleitung, type: text, required: true}
+      - {name: hero, label: Titelbild im Querformat, type: image, required: true}
+      - {name: room, label: Studiofoto, type: image, required: true}
+      - {name: teacher, label: Vorname, type: string, required: true}
+      - {name: portrait, label: Porträt, type: image, required: true}
+      - {name: about, label: Über mich, type: text, required: true}
+      - {name: space, label: Hinweise zum Studio, type: text, required: true}
+      - {name: address, label: Anschrift, type: string, required: true}
+      - {name: email, label: Öffentliche E-Mail-Adresse, type: string, required: true}
+      - {name: news, label: Aktueller Hinweis über den Kursen, type: text, description: Zum Ausblenden leer lassen.}
+      - {name: bookingInfo, label: Hinweis zur Zahlung, type: text, required: true}
+
+  - name: kurse
+    label: Kursangebot
+    type: file
+    path: src/content/kurse.json
+    fields:
+      - name: courses
+        label: Kurse
+        type: object
+        list: true
+        required: true
+        fields:
+          - {name: title, label: Kursname, type: string, required: true}
+          - name: id
+            label: Eindeutiges Kürzel
+            type: string
+            description: Nur Kleinbuchstaben a bis z, Ziffern und Bindestriche verwenden.
+            required: true
+          - name: category
+            label: Stil
+            type: select
+            options:
+              values: [Sanft, Dynamisch, Entspannend]
+            required: true
+          - {name: level, label: Erfahrungsstufe, type: string, required: true}
+          - {name: image, label: Bild, type: image, required: true}
+          - {name: summary, label: Kurze Beschreibung, type: text, required: true}
+          - {name: details, label: Ausführliche Beschreibung, type: text, required: true}
+          - {name: duration, label: Dauer in Minuten, type: number, required: true, options: {min: 1}}
+          - {name: meetings, label: Anzahl der Termine, type: number, required: true, options: {min: 1}}
+          - {name: price, label: Kursgebühr in Euro, type: number, required: true, options: {min: 1}}
+          - {name: deposit, label: Anzahlung in Euro, type: number, required: true, options: {min: 1}}
+
+  - name: faq
+    label: Häufige Fragen
+    type: file
+    path: src/content/fragen.json
+    fields:
+      - name: questions
+        label: Fragen und Antworten
+        type: object
+        list: true
+        required: true
+        fields:
+          - {name: question, label: Frage, type: string, required: true}
+          - {name: answer, label: Antwort, type: text, required: true}
+
+  - name: legal
+    label: Impressum und Datenschutz
+    type: file
+    path: src/content/rechtliches.json
+    fields:
+      - {name: imprint, label: Impressum, type: text, required: true}
+      - {name: privacy, label: Datenschutz, type: text, required: true}

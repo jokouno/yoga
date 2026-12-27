@@ -1,0 +1,121 @@
+---
+import Icon from './Icon.astro';
+import Close from './Close.astro';
+import { courses } from '../lib/data';
+import { courseBalance, money } from '../lib/booking';
+const times = ['17:30', '18:30', '19:00', '09:30', '17:00', '10:00'];
+const sessions = [...courses, ...courses].map((course, index) => ({
+  ...course, time: times[index % times.length],
+}));
+---
+<div class="plan-controls flex flex-wrap items-center justify-between gap-5">
+  <p class="hint"><strong>Vorschau</strong> · Beispieltermine ohne echte Buchung oder Zahlung.</p>
+  <div class="select-wrap">
+    <select aria-label="Kurs im Kursplan wählen" id="plan-filter">
+      <option value="">Alle Kurse</option>
+      {courses.map(c => <option value={c.id}>{c.title}</option>)}
+    </select>
+    <Icon name="down" size={18}/>
+  </div>
+</div>
+<noscript>Aktiviere JavaScript, um die Beispieltermine auszuprobieren.</noscript>
+<ul id="start-list">
+  {sessions.map((c, i) =>
+    <li data-session={c.id} data-index={i} class="slot">
+      <div><time></time><span>{c.time} Uhr · {c.duration} Min.</span></div>
+      <div><b>{c.title}</b><span>{c.level}</span></div>
+      <div><b>{c.meetings} Termine · {money(c.price)}</b><span>{money(c.deposit)} Anzahlung</span></div>
+      <button class="pill slot-button" data-choose data-title={c.title} data-time={c.time}
+        data-total={money(c.price)} data-due={money(c.deposit)} data-rest={money(courseBalance(c.price, c.deposit))}
+        aria-label={c.title + ' um ' + c.time + ' Uhr auswählen'}>Auswählen</button>
+    </li>
+  )}
+</ul>
+<dialog id="trial" aria-labelledby="trial-title">
+  <Close/>
+  <div class="dialog-body">
+    <p class="kicker">Buchung ausprobieren</p>
+    <h2 id="trial-title"></h2>
+    <p id="chosen-date" class="sub"></p>
+    <div id="review">
+      <dl class="cost">
+        <div><dt>Kursgebühr</dt><dd id="total"></dd></div>
+        <div><dt>Davon Anzahlung</dt><dd id="due"></dd></div>
+        <div><dt>Restbetrag vor Ort</dt><dd id="rest"></dd></div>
+      </dl>
+      <fieldset>
+        <legend>Wie möchtest du anzahlen?</legend>
+        <label><input type="radio" name="payment" value="bank" checked/>Banküberweisung</label>
+        <label><input type="radio" name="payment" value="card"/>Online bezahlen</label>
+      </fieldset>
+      <p class="hint" id="payment-note" aria-live="polite"></p>
+      <button class="pill primary" id="simulate">Testbuchung abschließen</button>
+    </div>
+    <div id="result" hidden>
+      <p class="flex items-center gap-2 font-semibold" tabindex="-1"><Icon name="check"/>Test abgeschlossen</p>
+      <p id="outcome"></p>
+      <p class="hint">Es wurde kein Platz reserviert, keine Zahlung ausgelöst und keine E-Mail verschickt.</p>
+      <button data-close class="pill primary">Zurück zum Kursplan</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import { sampleStart } from '../lib/dates';
+  const filter = document.querySelector<HTMLSelectElement>('#plan-filter');
+  const dialog = document.querySelector<HTMLDialogElement>('#trial');
+  if (filter && dialog) {
+    const options = dialog.querySelectorAll<HTMLInputElement>('input[name=payment]');
+    const review = dialog.querySelector<HTMLElement>('#review')!;
+    const result = dialog.querySelector<HTMLElement>('#result')!;
+    const setText = (selector: string, value: string) => {
+      dialog.querySelector(selector)!.textContent = value;
+    };
+    const updateNote = () => setText('#payment-note', options[0].checked
+      ? 'Im echten Ablauf erhältst du die Bankdaten zur Überweisung. Bitte überweise in der Vorschau nichts.'
+      : 'Im echten Ablauf bezahlst du die Anzahlung beim Zahlungsanbieter. Hier testest du den Ablauf ohne Zahlungsdaten.');
+    options.forEach(input => input.addEventListener('change', updateNote));
+    const slots = document.querySelectorAll<HTMLElement>('[data-session]');
+    const show = () => slots.forEach(row => {
+      row.hidden = !!filter.value && row.dataset.session !== filter.value;
+    });
+    filter.addEventListener('change', show);
+    document.querySelectorAll<HTMLAnchorElement>('[data-course]').forEach(action => {
+      action.addEventListener('click', () => {
+        filter.value = action.dataset.course!;
+        show();
+      });
+    });
+    document.querySelectorAll('a[href="#kursplan"]:not([data-course])').forEach(action => {
+      action.addEventListener('click', () => { filter.value = ''; show(); });
+    });
+    slots.forEach(row => {
+      const date = sampleStart(Number(row.dataset.index));
+      const time = row.querySelector('time')!;
+      time.textContent = date.label;
+      time.dateTime = date.iso;
+      const button = row.querySelector<HTMLButtonElement>('[data-choose]')!;
+      button.addEventListener('click', () => {
+        const d = button.dataset;
+        setText('#trial-title', d.title!);
+        setText('#chosen-date', 'Kursstart am ' + date.label + ' um ' + d.time + ' Uhr');
+        setText('#total', d.total!);
+        setText('#due', d.due!);
+        setText('#rest', d.rest!);
+        options[0].checked = true;
+        updateNote();
+        review.hidden = false;
+        result.hidden = true;
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('#simulate')!.addEventListener('click', () => {
+      setText('#outcome', options[0].checked
+        ? 'Bei einer echten Überweisung prüft das Studio nach der Buchung den Zahlungseingang.'
+        : 'Bei einer echten Onlinezahlung siehst du die Bestätigung nach erfolgreicher Zahlung.');
+      result.hidden = false;
+      review.hidden = true;
+      result.querySelector('p')!.focus();
+    });
+    show();
+  }
+</script>

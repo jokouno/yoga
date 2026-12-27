@@ -1,0 +1,35 @@
+---
+import { booking, studio } from '../lib/data';
+import Demo from './Demo.astro';
+---
+<section class="band" id="kursplan" aria-labelledby="plan-title">
+  <div class="shell section">
+    <h2 id="plan-title">Kursplan</h2>
+    <p class="lead">{studio.bookingInfo}</p>
+    {booking ?
+      <div class="provider">
+        <p>Der Kursplan wird von Bookwhen bereitgestellt. Wenn du ihn lädst, wird eine Verbindung zu Bookwhen hergestellt. Dort siehst du die freien Plätze und kannst deinen Kurs buchen.</p>
+        <div class="flex flex-wrap gap-5 items-center">
+          <button class="pill primary" id="load-plan" data-src={booking.iframe}>Kursplan laden</button>
+          <a class="under" href={booking.schedule} target="_blank" rel="noopener noreferrer">Direkt bei Bookwhen öffnen</a>
+        </div>
+        <div id="target"></div>
+      </div>
+      : <Demo/>
+    }
+  </div>
+</section>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#load-plan');
+  trigger?.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.title = 'Kursplan und Buchung über Bookwhen';
+    frame.src = trigger.dataset.src!;
+    frame.referrerPolicy = 'no-referrer';
+    frame.height = '900';
+    frame.width = '100%';
+    document.querySelector('#target')!.append(frame);
+    trigger.hidden = true;
+    frame.focus();
+  }, { once: true });
+</script>

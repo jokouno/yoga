@@ -1,0 +1,17 @@
+{
+  "name": "Luma Yoga",
+  "headline": "Zeit für dich.",
+  "second": "Raum für",
+  "emphasis": "Yoga.",
+  "intro": "Yoga in kleinen Gruppen und in deinem Tempo. Finde den Kurs, der zu dir passt.",
+  "hero": "/bilder/yoga.webp",
+  "room": "/bilder/studio.webp",
+  "teacher": "Lea",
+  "portrait": "/bilder/portrait.webp",
+  "about": "Bei mir beginnt jede Stunde mit einem Moment der Stille. Dann schauen wir gemeinsam, welche Bewegungen dir heute guttun. Ich zeige dir für jede Haltung verschiedene Möglichkeiten, damit du in deinem Tempo üben kannst.",
+  "space": "Im Studio liegen Matten, Decken und Blöcke für dich bereit. Wenn du zum ersten Mal kommst, nimm dir vor der Stunde zehn Minuten Zeit zum Ankommen.",
+  "address": "Beispielweg 8, 90762 Fürth",
+  "email": "hallo@luma.example",
+  "news": "",
+  "bookingInfo": "Bei der Buchung zahlst du einen Teil der Kursgebühr an. Den Rest bezahlst du vor Ort beim ersten Termin."
+}

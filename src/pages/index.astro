@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/lora';
+import '@fontsource-variable/lora/wght-italic.css';
+import '../styles/site.css';
+import Intro from '../components/Intro.astro';
+import Courses from '../components/Courses.astro';
+import Schedule from '../components/Schedule.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Close from '../components/Close.astro';
+import { studio, questions, legal, demo } from '../lib/data';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={studio.intro}/>
+    <meta name="theme-color" content="#4a3325"/>
+    {demo && <meta name="robots" content="noindex,nofollow"/>}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <title>{studio.name} – Yogakurse{demo ? ' · Vorschau' : ''}</title>
+  </head>
+  <body>
+    <a class="skip" href="#kurse">Zum Kursangebot springen</a>
+    <main>
+      <Intro />
+      <Courses />
+      <Schedule />
+      <section id="ueber-mich" class="shell section teacher" aria-labelledby="teacher-name">
+        <img src={studio.portrait} width="622" height="622" alt={demo ? 'Beispielporträt der Yogalehrerin' : studio.teacher} loading="lazy" />
+        <div>
+          <p class="kicker">Über mich</p>
+          <h2 id="teacher-name">Hallo, ich bin {studio.teacher}.</h2>
+          <p>{studio.about}</p>
+          <p>{studio.space}</p>
+          <a class="text-action" href="#kontakt"><Icon name="mail" />Kontakt aufnehmen</a>
+        </div>
+      </section>
+      <section id="faq" aria-labelledby="faq-title" class="shell section faq">
+        <h2 id="faq-title">Häufige Fragen</h2>
+        <div>
+          {questions.map(({question, answer}) =>
+            <details>
+              <summary>{question}<Icon name="plus" size={22}/></summary>
+              <p>{answer}</p>
+            </details>
+          )}
+        </div>
+      </section>
+    </main>
+    <footer id="kontakt">
+      <div class="shell">
+        <div class="contact">
+          <Logo />
+          <div class="space-y-3">
+            <h2>Kontakt</h2>
+            <p class="flex items-center gap-3"><Icon name="pin" />{studio.address}</p>
+            <p class="flex items-center gap-3"><Icon name="mail" />{demo && studio.email.endsWith('.example')
+              ? studio.email : <a class="under" href={'mailto:' + studio.email}>{studio.email}</a>}</p>
+          </div>
+          <a href="#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
+        </div>
+        {demo && <p class="demo-info">Private Vorschau mit fiktiven Inhalten und KI-generierten Bildern. Keine echten Buchungen.</p>}
+        <div class="bottom flex gap-x-6 gap-y-3 flex-wrap items-center">
+          <span class="mr-auto">© {new Date().getFullYear()} {studio.name}</span>
+          <button data-open="impressum">Impressum</button>
+          <button data-open="datenschutz">Datenschutz</button>
+        </div>
+      </div>
+    </footer>
+    {[['impressum', 'Impressum', legal.imprint], ['datenschutz', 'Datenschutz', legal.privacy]].map(([key,title,copy]) =>
+      <dialog id={key} aria-labelledby={key+'-title'}>
+        <Close/>
+        <div class="dialog-body">
+          <h2 id={key+'-title'}>{title}</h2>
+          <p class="whitespace-pre-line">{copy}</p>
+        </div>
+      </dialog>
+    )}
+    <script>
+      document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button => {
+        button.addEventListener('click', () => {
+          const modal = document.getElementById(button.dataset.open!) as HTMLDialogElement;
+          modal.showModal();
+          modal.scrollTop = 0;
+        });
+      });
+      document.querySelectorAll('dialog').forEach(modal => {
+        modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => modal.close()));
+        modal.addEventListener('click', e => {
+          if (e.target !== modal) return;
+          const {left,right,top,bottom} = modal.getBoundingClientRect();
+          if (e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom) modal.close();
+        });
+      });
+    </script>
+  </body>
+</html>

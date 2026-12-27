@@ -1,0 +1,84 @@
+---
+import { studio, courses } from '../lib/data';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Close from './Close.astro';
+const nav = [['start','Start'], ['kurse','Kurse'], ['kursplan','Kursplan'], ['ueber-mich','Über mich'], ['faq','FAQ'], ['kontakt','Kontakt']];
+const gallery = [
+  {url:studio.room, label:'Im Studio'},
+  ...courses.map(course => ({url: course.image, label: course.title})),
+  {url:studio.hero, label:'Auf der Matte'}
+];
+---
+<section id="start" class="hero" aria-labelledby="headline">
+  <img class="hero-image" src={studio.hero} fetchpriority="high" alt="" width="1886" height="834" />
+  <header class="shell mast flex items-center justify-between">
+    <Logo />
+    <nav id="navigation" aria-label="Hauptmenü">
+      {nav.map(([key,title]) => <a href={'#'+key}>{title}</a>)}
+    </nav>
+    <div class="flex items-center gap-4">
+      <a class="pill top-action" href="#kursplan"><Icon name="calendar" size={19}/><span class="long-label">Kurs buchen</span><span class="short-label">Buchen</span></a>
+      <button id="menu" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navigation">
+        <Icon name="menu" size={26}/><Icon name="close" size={26}/>
+      </button>
+    </div>
+  </header>
+  <div class="shell hero-body">
+    <h1 id="headline">{studio.headline}<br />{studio.second} <em>{studio.emphasis}</em></h1>
+    <p>{studio.intro}</p>
+    <div class="actions flex gap-3 flex-wrap items-center">
+      <a href="#kurse" class="pill primary">Kurse entdecken</a>
+      <a href="#kursplan" class="pill line">Zum Kursplan</a>
+    </div>
+  </div>
+  <div class="shell gallery-open">
+    <button data-open="gallery"><Icon name="gallery" size={20}/>Studiobilder</button>
+  </div>
+</section>
+<dialog id="gallery" aria-label="Studiobilder" class="gallery">
+  <Close />
+  <div class="frame">
+    {gallery.map(({url,label},i) =>
+      <img hidden={i!==0} loading="lazy" src={url} alt={label}/>
+    )}
+  </div>
+  <div class="flex items-center justify-between p-3 sm:px-7">
+    <button data-step="-1" class="round" aria-label="Vorheriges Bild"><Icon name="prev" /></button>
+    <p id="caption" aria-live="polite">{gallery[0].label} · 1 / {gallery.length}</p>
+    <button data-step="1" class="round" aria-label="Nächstes Bild"><Icon name="next" /></button>
+  </div>
+</dialog>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+  const nav = document.querySelector<HTMLElement>('#navigation')!;
+  function expand(value: boolean) {
+    menu.setAttribute('aria-expanded', String(value));
+    menu.setAttribute('aria-label', value ? 'Menü schließen' : 'Menü öffnen');
+    nav.classList.toggle('expanded', value);
+  }
+  menu.addEventListener('click', () => expand(!nav.classList.contains('expanded')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target as Node)) expand(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('expanded')) {
+      expand(false); menu.focus();
+    }
+  });
+  document.addEventListener('focusin', e => {
+    if (!(e.target as Element).closest('.mast')) expand(false);
+  });
+  const pictures = [...document.querySelectorAll<HTMLImageElement>('.frame img')];
+  let position = 0;
+  function change(step: number) {
+    position = (position + step + pictures.length) % pictures.length;
+    pictures.forEach((pic, i) => { pic.hidden = i !== position; });
+    document.querySelector('#caption')!.textContent = pictures[position].alt + ' · ' + (position+1) + ' / ' + pictures.length;
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.addEventListener('click', () => change(Number(button.dataset.step)));
+  });
+  document.querySelector<HTMLDialogElement>('#gallery')!.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') change(1);
+    if (e.key === 'ArrowLeft') change(-1);
+  });
+</script>

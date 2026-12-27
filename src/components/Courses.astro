@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import Close from './Close.astro';
+import { courses, studio, demo } from '../lib/data';
+import { money, courseBalance } from '../lib/booking';
+const categories = [...new Set(courses.map(c => c.category))];
+---
+<section id="kurse" class="shell section" aria-labelledby="course-title">
+  {studio.news && <p class="notice">{studio.news}</p>}
+  <div class="section-top">
+    <h2 id="course-title">Finde deinen Kurs</h2>
+    <div class="filters" role="group" aria-label="Kurse nach Stil filtern">
+      <button aria-pressed="true" data-filter="">Alle</button>
+      {categories.map(category => <button aria-pressed="false" data-filter={category}>{category}</button>)}
+    </div>
+  </div>
+  <div class="grid md:grid-cols-3 gap-x-6 lg:gap-x-8 gap-y-10">
+    {courses.map(c =>
+      <article class="course" data-category={c.category}>
+        <div class="course-image">
+          <img width="622" height="622" src={c.image} alt="" loading="lazy" />
+          <span class="badge"><Icon name="clock" size={16}/> {c.duration} Min.</span>
+        </div>
+        <div class="course-text">
+          <h3>{c.title}</h3>
+          <p class="sub">{c.level} · {c.meetings} Termine · {money(c.price)}</p>
+          <p class="summary">{c.summary}</p>
+          <button data-open={'details-'+c.id} class="text-action">
+            Kursdetails<span class="sr-only"> zu {c.title}</span><Icon name="plus" size={18}/>
+          </button>
+        </div>
+      </article>
+    )}
+  </div>
+</section>
+{courses.map(c => (
+  <dialog id={'details-'+c.id} aria-labelledby={'title-'+c.id}>
+    <Close/>
+    <img class="dialog-image" loading="lazy" src={c.image} alt="" />
+    <div class="dialog-body">
+      <h2 id={'title-'+c.id}>{c.title}</h2>
+      <p class="sub">{c.level} · {c.meetings} × {c.duration} Minuten</p>
+      <p>{c.details}</p>
+      <dl class="cost">
+        <div><dt>Kursgebühr</dt><dd>{money(c.price)}</dd></div>
+        <div><dt>Davon Anzahlung</dt><dd>{money(c.deposit)}</dd></div>
+        <div><dt>Restbetrag</dt><dd>{money(courseBalance(c.price, c.deposit))}</dd></div>
+      </dl>
+      {demo && <p class="hint">Beispielkurs in der Studiovorschau</p>}
+      <a class="pill primary" href="#kursplan" data-course={c.id} data-close>{demo ? 'Termine ansehen' : 'Zum Kursplan'}</a>
+    </div>
+  </dialog>
+))}
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.course');
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    cards.forEach(card => {
+      card.hidden = !!button.dataset.filter && button.dataset.filter !== card.dataset.category;
+    });
+  }));
+</script>

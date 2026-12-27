@@ -1,0 +1,43 @@
+{
+  "courses": [
+    {
+      "id": "hatha",
+      "title": "Hatha Yoga",
+      "category": "Sanft",
+      "level": "Alle Level",
+      "image": "/bilder/hatha.webp",
+      "summary": "Schritt für Schritt lernst du die Grundhaltungen kennen und verbindest sie mit deinem Atem.",
+      "details": "Wir beginnen im Sitzen, mobilisieren Schultern und Rücken und üben anschließend im Stand. Zwischen den Haltungen bleibt Zeit für Fragen und kleine Pausen. Ideal für deinen Einstieg oder wenn du nach einer Pause zurückkommst.",
+      "duration": 60,
+      "meetings": 8,
+      "price": 120,
+      "deposit": 30
+    },
+    {
+      "id": "vinyasa",
+      "title": "Vinyasa Flow",
+      "category": "Dynamisch",
+      "level": "Mit Vorerfahrung",
+      "image": "/bilder/vinyasa.webp",
+      "summary": "Mit jedem Atemzug wechselst du fließend von einer Haltung in die nächste.",
+      "details": "Nach dem Aufwärmen kombinieren wir Sonnengrüße, Balanceübungen und kräftigende Haltungen zu einer fließenden Abfolge. Zum Schluss nehmen wir uns Zeit zum Nachspüren. Hilfreich ist, wenn du den herabschauenden Hund und die Kriegerhaltungen schon kennst.",
+      "duration": 75,
+      "meetings": 8,
+      "price": 144,
+      "deposit": 36
+    },
+    {
+      "id": "yin",
+      "title": "Yin Yoga",
+      "category": "Entspannend",
+      "level": "Alle Level",
+      "image": "/bilder/yin.webp",
+      "summary": "Mit Kissen und Decken unterstützt, bleibst du mehrere Minuten in ruhigen Haltungen.",
+      "details": "Wir üben vor allem im Sitzen und Liegen. Du richtest dich mit Hilfsmitteln bequem ein und entscheidest selbst, wie weit du in eine Dehnung gehst. Ein guter Kurs, wenn du dir nach einem vollen Tag Ruhe wünschst.",
+      "duration": 75,
+      "meetings": 6,
+      "price": 108,
+      "deposit": 27
+    }
+  ]
+}
