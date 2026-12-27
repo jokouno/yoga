@@ -2,7 +2,7 @@
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/lora';
 import '../styles/site.css';
-import { demo, studio } from '../lib/data';
+import { booking, studio } from '../lib/data';
 import Schedule from '../components/Schedule.astro';
 import Logo from '../components/Logo.astro';
 ---
@@ -23,10 +23,10 @@ import Logo from '../components/Logo.astro';
     <main>
       <div class="cover">
         <div class="shell">
-          <h1>{demo ? 'Bookwhen testen' : 'Kurse buchen'}</h1>
+          <h1>{booking ? 'Kurse buchen' : 'Buchung testen'}</h1>
         </div>
       </div>
-      <Schedule previewUrl="https://bookwhen.com/de/jokouno" />
+      <Schedule />
     </main>
   </body>
 </html>

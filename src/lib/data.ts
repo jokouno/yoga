@@ -5,12 +5,16 @@ import legal from '../content/rechtliches.json';
 import { bookwhenLinks, courseBalance } from './booking';
 
 export { studio, courses, questions, legal };
-export const booking = bookwhenLinks(import.meta.env.BOOKWHEN_URL);
-export const demo = !booking;
+// Studio content can still be illustrative while the public calendar is live.
+const configured = bookwhenLinks(import.meta.env.BOOKWHEN_URL);
+export const demo = !configured;
+export const booking = import.meta.env.BOOKWHEN_TEST_MODE === '1'
+  ? null
+  : configured ?? bookwhenLinks('https://bookwhen.com/de/jokouno');
 
-if (booking && (
+if (configured && (
   studio.email.endsWith('.example') || studio.address.includes('Beispielweg')
-  || [legal.imprint, legal.privacy].some(value => !value?.trim() || value.includes('Vorschau') || value.includes('Studiovorschau'))
+  || [legal.imprint, legal.privacy].some(value => !value?.trim() || value.toLowerCase().includes('vorschau'))
 )) throw new Error('Ersetze vor der Live-Schaltung die Beispielkontaktdaten und beide Rechtstexte.');
 
 if (!courses.length || new Set(courses.map(c => c.id)).size !== courses.length) {

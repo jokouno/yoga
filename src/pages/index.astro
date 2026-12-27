@@ -9,7 +9,7 @@ import Schedule from '../components/Schedule.astro';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import Close from '../components/Close.astro';
-import { studio, questions, legal, demo } from '../lib/data';
+import { studio, questions, legal, demo, booking } from '../lib/data';
 ---
 <!doctype html>
 <html lang="de">
@@ -62,7 +62,7 @@ import { studio, questions, legal, demo } from '../lib/data';
           </div>
           <a href="#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
         </div>
-        {demo && <p class="demo-info">Private Vorschau mit fiktiven Inhalten und KI-generierten Bildern. Keine echten Buchungen.</p>}
+        {demo && <p class="demo-info">Studiovorschau mit Beispielinhalten und KI-generierten Bildern. {booking ? 'Für Buchungen gelten die Angaben im Bookwhen-Kalender.' : 'Testbetrieb ohne echte Buchung.'}</p>}
         <div class="bottom flex gap-x-6 gap-y-3 flex-wrap items-center">
           <span class="mr-auto">© {new Date().getFullYear()} {studio.name}</span>
           <button data-open="impressum">Impressum</button>

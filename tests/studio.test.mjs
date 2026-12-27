@@ -9,7 +9,7 @@ const read = file => readFileSync(file, 'utf8');
 const { courses } = JSON.parse(read('src/content/kurse.json'));
 const studio = JSON.parse(read('src/content/studio.json'));
 
-test('Bookwhen needs an explicit public schedule, otherwise the site stays in demo mode', () => {
+test('Bookwhen accepts public schedule URLs and rejects malformed overrides', () => {
   assert.equal(bookwhenLinks(), null);
   assert.equal(bookwhenLinks('   '), null);
   assert.deepEqual(bookwhenLinks('https://bookwhen.com/de/mein-studio/'), {

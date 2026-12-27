@@ -10,11 +10,11 @@
     },
     {
       "question": "Kann ich die Anzahlung überweisen?",
-      "answer": "Ja. Wähle bei der Buchung die Überweisung. Du erhältst die Bankverbindung, den Verwendungszweck und den Zahlungstermin in den Buchungshinweisen. Der Zahlungseingang wird im Studio geprüft."
+      "answer": "Die verfügbaren Zahlungsarten siehst du bei der Buchung in Bookwhen. Wenn du eine Überweisung auswählen kannst, folge den Zahlungsanweisungen für deinen Kurs."
     },
     {
-      "question": "Was passiert, wenn ich einen Termin verpasse?",
-      "answer": "Melde dich möglichst früh per E-Mail. Wenn in einer anderen Gruppe ein Platz frei ist, schauen wir gemeinsam nach einem Ersatztermin. Die genauen Bedingungen findest du vor Abschluss deiner Buchung."
+      "question": "Wo finde ich freie Plätze und Preise?",
+      "answer": "Öffne den Kursplan und wähle einen Termin aus. Bookwhen zeigt dir die verfügbaren Plätze und den Preis des jeweiligen Tickets. Bei einer Anzahlung beachte bitte auch die Angaben zum Restbetrag."
     }
   ]
 }
