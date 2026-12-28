@@ -2,24 +2,28 @@
   "questions": [
     {
       "question": "Welcher Yogastil passt zu mir als Anfänger?",
-      "answer": "Wenn du die Grundhaltungen in Ruhe kennenlernen möchtest, bietet sich Hatha Yoga an. Bei Yin Yoga übst du vor allem im Sitzen und Liegen. Für Vinyasa Flow ist es hilfreich, wenn du die wichtigsten Haltungen schon kennst."
+      "answer": "Wenn du die Grundhaltungen in Ruhe kennenlernen möchtest, bietet sich Hatha Yoga an. Bei Yin Yoga übst du vor allem im Sitzen und Liegen. Für Vinyasa Flow ist es hilfreich, wenn du die wichtigsten Haltungen schon kennst.",
+      "draft": false
     },
     {
       "question": "Was sollte ich zur ersten Stunde mitbringen?",
-      "answer": "Bequeme Kleidung, eine Wasserflasche und etwas Warmes für die Schlussentspannung sind ein guter Anfang. Sieh vorab beim jeweiligen Termin nach, ob du eine eigene Matte mitbringen solltest."
+      "answer": "Bequeme Kleidung, eine Wasserflasche und etwas Warmes für die Schlussentspannung sind ein guter Anfang. Sieh vorab beim jeweiligen Termin nach, ob du eine eigene Matte mitbringen solltest.",
+      "draft": false
     },
     {
       "question": "Kann ich die Anzahlung überweisen?",
-      "answer": "Die verfügbaren Zahlungsarten siehst du bei der Buchung in Bookwhen. Wenn du eine Überweisung auswählen kannst, folge den Zahlungsanweisungen für deinen Kurs."
+      "answer": "Die verfügbaren Zahlungsarten siehst du bei der Buchung in Bookwhen. Wenn du eine Überweisung auswählen kannst, folge den Zahlungsanweisungen für deinen Kurs.",
+      "draft": false
     },
     {
       "question": "Wo finde ich freie Plätze und Preise?",
-      "answer": "Wähle im Kursplan einen Termin aus. Bookwhen zeigt dir die verfügbaren Plätze und den Preis des jeweiligen Tickets. Bei einer Anzahlung beachte bitte auch die Angaben zum Restbetrag."
+      "answer": "Wähle im Kursplan einen Termin aus. Bookwhen zeigt dir die verfügbaren Plätze und den Preis des jeweiligen Tickets. Bei einer Anzahlung beachte bitte auch die Angaben zum Restbetrag.",
+      "draft": false
     },
     {
-      "question": "Test Frage",
-      "answer": "Test Antwort",
-      "draft": true
+      "question": "Das ist ein Test",
+      "answer": "Das ist eine Test Antwort",
+      "draft": false
     }
   ]
 }
