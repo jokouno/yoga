@@ -19,7 +19,7 @@ import FooterLinks from './FooterLinks.astro';
       </div>
       <a href="/#kursplan" class="pill top-action"><Icon name="calendar"/>Kurs buchen</a>
     </div>
-    {demo && <div data-nosnippet class="demo-info">Studiovorschau mit Beispielinhalten und KI-generierten Bildern. {booking ? 'Für Buchungen gelten die Angaben im Bookwhen-Kalender.' : 'Testbetrieb ohne echte Buchung.'}</div>}
+    {demo && <div data-nosnippet class="demo-info">Studiovorschau mit Beispielinhalten und KI-generierten Bildern. {booking ? 'Für Buchungen gelten die Angaben bei ' + booking.provider + '.' : 'Testbetrieb ohne echte Buchung.'}</div>}
     <FooterLinks />
   </div>
 </footer>

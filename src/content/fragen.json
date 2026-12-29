@@ -12,12 +12,12 @@
     },
     {
       "question": "Kann ich die Anzahlung überweisen?",
-      "answer": "Die verfügbaren Zahlungsarten siehst du bei der Buchung in Bookwhen. Wenn du eine Überweisung auswählen kannst, folge den Zahlungsanweisungen für deinen Kurs.",
+      "answer": "Die verfügbaren Zahlungsarten siehst du bei der Buchung. Wenn du eine Überweisung auswählen kannst, folge den Zahlungsanweisungen für deinen Kurs.",
       "draft": false
     },
     {
       "question": "Wo finde ich freie Plätze und Preise?",
-      "answer": "Wähle im Kursplan einen Termin aus. Bookwhen zeigt dir die verfügbaren Plätze und den Preis des jeweiligen Tickets. Bei einer Anzahlung beachte bitte auch die Angaben zum Restbetrag.",
+      "answer": "Wähle im Kursplan einen Termin aus. Dort siehst du die verfügbaren Plätze und den Preis des jeweiligen Tickets. Bei einer Anzahlung beachte bitte auch die Angaben zum Restbetrag.",
       "draft": false
     },
     {

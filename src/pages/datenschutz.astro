@@ -2,12 +2,12 @@
 import InfoPage from '../components/InfoPage.astro';
 import Provider from '../components/Provider.astro';
 import LegalText from '../components/LegalText.astro';
-import {privacy as p} from '../lib/data';
+import {privacy as p, zendo} from '../lib/data';
 const sections = [
   ['hosting', 'Bereitstellung und Sicherheit der Website', p.hosting, 'Cloudflare im Datenschutzüberblick', 'https://www.cloudflare.com/privacypolicy/'],
-  ['kursplan', 'Automatisch geladener Kursplan', p.calendar, 'Datenschutz bei Bookwhen', 'https://bookwhen.com/privacy'],
-  ['cookies', 'Cookies und Gerätespeicher', p.cookies, 'Cookie-Hinweise von Bookwhen', 'https://support.bookwhen.com/en/articles/9740057-faq-cookies'],
-  ['buchung', 'Buchung und Kursteilnahme', p.booking, 'Auftragsverarbeitung bei Bookwhen', 'https://bookwhen.com/data-processing-agreement'],
+  ['kursplan', 'Automatisch geladener Kursplan', p.calendar, ...(zendo ? [] : ['Datenschutz bei Bookwhen', 'https://bookwhen.com/privacy'])],
+  ['cookies', 'Cookies und Gerätespeicher', p.cookies, ...(zendo ? [] : ['Cookie-Hinweise von Bookwhen', 'https://support.bookwhen.com/en/articles/9740057-faq-cookies'])],
+  ['buchung', 'Buchung und Kursteilnahme', p.booking, ...(zendo ? [] : ['Auftragsverarbeitung bei Bookwhen', 'https://bookwhen.com/data-processing-agreement'])],
   ['zahlung', 'Anzahlungen und Zahlungen', p.payment],
   ['kontakt', 'Kontaktaufnahme', p.contact],
   ['ausland', 'Datenübermittlungen außerhalb des EWR', p.transfers, 'Übermittlungsgarantien bei Cloudflare', 'https://www.cloudflare.com/cloudflare-customer-dpa/'],

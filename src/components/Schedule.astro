@@ -5,7 +5,16 @@ import Demo from './Demo.astro';
 <section class="band" id="kursplan" aria-labelledby="plan-title">
   <div class="shell section">
     <h2 id="plan-title">Kursplan</h2>
-    {booking ? (
+    {booking?.provider === 'ZENDO' ? (
+      <>
+        <p class="lead">Wähle einen Termin aus, um freie Plätze, Preise und Zahlungsarten zu sehen. Buchungen über ZENDO können kostenpflichtig sein.</p>
+        <div class="provider">
+          <a class="under" href="/datenschutz/#kursplan">Datenschutz bei ZENDO</a>
+          <div class="mt-6" set:html={booking.html}></div>
+          <noscript>Bitte aktiviere JavaScript, um den Kursplan zu laden.</noscript>
+        </div>
+      </>
+    ) : booking ? (
       <>
         <p class="lead">{demo
           ? 'Hier findest du alle veröffentlichten Termine mit aktuellen Preisen und freien Plätzen. Buchungen über Bookwhen sind echt und können kostenpflichtig sein.'

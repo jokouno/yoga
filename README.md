@@ -4,6 +4,14 @@ Deutschsprachige Astro-Website mit TypeScript und Tailwind CSS. Yogakurse mit El
 
 ![Beispiel für die Startseite](public/bilder/yoga.webp)
 
+## ZENDO aktivieren
+
+Unter Mein Studio → Booking Widget den ganzen Stundenplan auswählen. Den [offiziellen Embed-Code](https://zendoapp.de/hilfeartikel/stundenplan-auf-webseite-implementieren/) prüfen und vollständig in die Build-Variable ZENDO_EMBED_HTML einfügen. Dieser Code läuft auf der eigenen Website. Nur vertrauenswürdigen Originalcode verwenden, keine Schlüssel oder Anmeldedaten. Lokal in .env mehrzeiligen HTML-Code in einfache Anführungszeichen setzen.
+
+ZENDO hat Vorrang vor Bookwhen. BOOKWHEN_TEST_MODE=1 schaltet beide externen Kalender ab. Ohne ZENDO-Code gilt die bisherige Bookwhen-Konfiguration. Der Pfad /bookwhen/ bleibt für bestehende Links erhalten.
+
+Lokal mit npm run dev auf /#kursplan und /bookwhen/ prüfen. Auch in der Vorschau sind echte Buchungen möglich. Vor dem Produktionsbuild die Bookwhen-Angaben im Datenschutz ersetzen, ZENDO und Stripe prüfen, offene Rechts- und Kontaktangaben ausfüllen und die Zahlungsinformationen abgleichen. Danach neu bauen. Die folgenden Bookwhen-Hinweise gelten nur für den bisherigen Kalender.
+
 ## Lokal starten
 
 Node.js 24 und npm verwenden. Die Version steht auch in `.nvmrc`.
